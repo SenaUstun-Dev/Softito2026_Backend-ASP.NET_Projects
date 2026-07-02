@@ -1,0 +1,214 @@
+/* =========================
+   BASE RESET & DARK THEME
+========================= */
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    background: radial-gradient(circle at top, #111827, #030712);
+    color: #f3f4f6;
+}
+
+main {
+    flex: 1;
+    padding-top: 30px;
+    padding-bottom: 50px;
+}
+
+/* =========================
+   ANIMATION & HEADINGS
+========================= */
+.page-anim {
+    animation: fadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    text-align: center;
+    background: linear-gradient(to right, #38bdf8, #818cf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 5px;
+}
+
+.page-title {
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 1.8rem;
+    letter-spacing: -0.5px;
+}
+
+/* =========================
+   DASHBOARD CARDS (GLASSMORPHISM)
+========================= */
+.dashboard-card {
+    background: rgba(31, 41, 55, 0.4);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 20px;
+    padding: 30px 20px;
+    text-align: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+    .dashboard-card:hover {
+        transform: translateY(-5px);
+        border-color: rgba(56, 189, 248, 0.4);
+        box-shadow: 0 12px 30px rgba(56, 189, 248, 0.12);
+    }
+
+    .dashboard-card h3 {
+        font-size: 1.4rem;
+        font-weight: 600;
+        color: #ffffff;
+        margin-bottom: 10px;
+    }
+
+    .dashboard-card p {
+        color: #9ca3af;
+        font-size: 0.95rem;
+        margin-bottom: 20px;
+    }
+
+/* =========================
+   BUTTONS
+========================= */
+.btn {
+    font-weight: 500;
+    border-radius: 10px;
+    padding: 10px 20px;
+    transition: all 0.2s ease;
+}
+
+.btn-sm {
+    padding: 6px 14px;
+    font-size: 0.85rem;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #38bdf8, #0284c7);
+    border: none;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(56, 189, 248, 0.2);
+}
+
+    .btn-primary:hover {
+        background: linear-gradient(135deg, #0ea5e9, #0369a1);
+        transform: translateY(-1px);
+        box-shadow: 0 6px 16px rgba(56, 189, 248, 0.3);
+    }
+
+.btn-danger {
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.4);
+    color: #ef4444;
+}
+
+    .btn-danger:hover {
+        background: #ef4444;
+        color: #ffffff;
+        border-color: #ef4444;
+        box-shadow: 0 4px 12px rgba(239, 68, 68, 0.2);
+    }
+
+/* =========================
+   MODERN COMPACT TABLES
+========================= */
+.table-responsive-wrapper {
+    background: rgba(17, 24, 39, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-top: 20px;
+}
+
+.table-modern {
+    width: 100%;
+    margin-bottom: 0;
+    color: #e5e7eb;
+    border-collapse: collapse;
+}
+
+    .table-modern thead th {
+        background: #1f2937;
+        color: #9ca3af;
+        padding: 16px;
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-weight: 700;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .table-modern tbody tr {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+        transition: background 0.2s ease;
+    }
+
+        .table-modern tbody tr:last-child {
+            border-bottom: none;
+        }
+
+        .table-modern tbody tr:hover {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+    .table-modern td {
+        padding: 16px;
+        vertical-align: middle;
+        font-size: 0.95rem;
+    }
+
+/* =========================
+   BADGES
+========================= */
+.badge-id {
+    background: rgba(56, 189, 248, 0.1);
+    color: #38bdf8;
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-family: monospace;
+    font-size: 0.85rem;
+}
+
+.badge-custom {
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+/* =========================
+   FOOTER
+========================= */
+footer {
+    margin-top: auto;
+    background: #030712;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    color: #6b7280;
+    text-align: center;
+    padding: 20px;
+    font-size: 0.9rem;
+}

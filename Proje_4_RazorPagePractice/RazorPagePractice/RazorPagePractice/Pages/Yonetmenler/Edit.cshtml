@@ -1,0 +1,31 @@
+﻿@page
+@model RazorPagePractice.Pages.Yonetmenler.EditModel
+
+<h2>Yönetmen Düzenle</h2>
+
+<form method="post">
+
+    <input type="hidden"
+           name="YonetmenId"
+           value="@Model.yonetmen.YonetmenId" />
+
+    <div class="mb-3">
+        <label>Ad Soyad</label>
+        <input class="form-control"
+               name="AdSoyad"
+               value="@Model.yonetmen.AdSoyad" />
+    </div>
+
+    <div class="mb-3">
+        <label>Ülke</label>
+        <input class="form-control"
+               name="Ulke"
+               value="@Model.yonetmen.Ulke" />
+    </div>
+
+    <button type="submit"
+            class="btn btn-primary">
+        Güncelle
+    </button>
+
+</form>

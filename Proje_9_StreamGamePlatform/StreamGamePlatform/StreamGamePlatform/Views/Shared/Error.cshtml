@@ -1,0 +1,17 @@
+@model ErrorViewModel
+@{
+    ViewData["Title"] = "Hata";
+}
+
+<div class="card p-5 text-center mt-5">
+    <h1 class="text-danger"><i class="bi bi-exclamation-octagon" style="font-size: 3rem;"></i></h1>
+    <h2 class="text-danger">Bir Hata Oluştu</h2>
+    <p class="lead">İsteğiniz işlenirken bir sorunla karşılaşıldı.</p>
+
+    @if (Model.ShowRequestId)
+    {
+        <p class="font-monospace text-muted mt-3">
+            <strong>İşlem Kimliği (Request ID):</strong> <code>@Model.RequestId</code>
+        </p>
+    }
+</div>

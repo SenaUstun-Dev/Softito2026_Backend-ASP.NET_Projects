@@ -1,0 +1,39 @@
+@model SubscriptionSystemMvc.Models.Subscription
+@{
+    ViewData["Title"] = "Abonelik Düzenle";
+    var customers = ViewBag.Customers as List<SubscriptionSystemMvc.Models.Customer> ?? new();
+}
+<div class="card" style="max-width:520px; margin:0 auto;">
+    <h2>✏️ Abonelik Düzenle</h2>
+    <form asp-action="Edit" asp-route-id="@Model.Id" method="post">
+        <div asp-validation-summary="ModelOnly" class="alert-danger"></div>
+        <input asp-for="Id" type="hidden" />
+        <label>Müşteri</label>
+        <select asp-for="CustomerId">
+            @foreach (var c in customers)
+            {
+                <option value="@c.Id" selected="@(c.Id == Model.CustomerId)">@c.FirstName @c.LastName</option>
+            }
+        </select>
+        <label>Abonelik Türü</label>
+        <select asp-for="SubscriptionType">
+            <option value="Aylık" selected="@(Model.SubscriptionType == "Aylık")">Aylık</option>
+            <option value="Yıllık" selected="@(Model.SubscriptionType == "Yıllık")">Yıllık</option>
+            <option value="Premium" selected="@(Model.SubscriptionType == "Premium")">Premium</option>
+            <option value="Basic" selected="@(Model.SubscriptionType == "Basic")">Basic</option>
+        </select>
+        <label>Başlangıç Tarihi</label>
+        <input asp-for="StartDate" type="date" />
+        <label>Bitiş Tarihi</label>
+        <input asp-for="EndDate" type="date" />
+        <label>Ücret (TL)</label>
+        <input asp-for="Price" type="number" step="0.01" />
+        <label>
+            <input asp-for="IsActive" type="checkbox" /> Aktif
+        </label>
+        <div style="display:flex; gap:10px; margin-top:16px;">
+            <button type="submit" class="btn btn-primary">Güncelle</button>
+            <a href="/Subscriptions" class="btn btn-warning">İptal</a>
+        </div>
+    </form>
+</div>

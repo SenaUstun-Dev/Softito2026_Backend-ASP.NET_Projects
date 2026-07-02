@@ -1,0 +1,38 @@
+@page
+@model RazorPagePractice.Pages.Account.RegisterModel
+@{
+    ViewData["Title"] = "Kayıt Ol";
+}
+
+<div class="row justify-content-center" style="margin-top: 50px;">
+    <div class="col-md-4">
+        <div class="card p-4">
+            <h2 class="text-center">Kayıt Ol</h2>
+            <hr />
+            @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+            {
+                <div class="alert alert-danger">@Model.ErrorMessage</div>
+            }
+            <form method="post">
+                <div class="form-group mb-3">
+                    <label class="control-label">E-posta</label>
+                    <input type="email" name="Email" class="form-control" value="@Model.Email" required />
+                </div>
+                <div class="form-group mb-3">
+                    <label class="control-label">Şifre</label>
+                    <input type="password" name="Password" class="form-control" required />
+                </div>
+                <div class="form-group mb-3">
+                    <label class="control-label">Şifre Tekrar</label>
+                    <input type="password" name="ConfirmPassword" class="form-control" required />
+                </div>
+                <div class="form-group text-center">
+                    <button type="submit" class="btn btn-primary w-100" style="background-color: #0d6efd;">Kayıt Ol</button>
+                </div>
+            </form>
+            <div class="text-center mt-3">
+                <a asp-page="/Account/Login">Zaten hesabınız var mı? Giriş Yapın</a>
+            </div>
+        </div>
+    </div>
+</div>

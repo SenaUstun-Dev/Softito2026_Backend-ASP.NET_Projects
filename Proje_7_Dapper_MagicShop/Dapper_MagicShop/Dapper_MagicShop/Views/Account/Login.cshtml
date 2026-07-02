@@ -1,0 +1,27 @@
+﻿@model Dapper_MagicShop.ViewModels.LoginViewModel
+@{ ViewData["Title"] = "Enter the Grimoire"; }
+
+<div class="parchment-card">
+    <h2>Enter the Grimoire</h2>
+    <p class="sub">Whisper your true name and seal</p>
+
+    <form asp-action="Login" method="post">
+        <div asp-validation-summary="All" class="validation-summary-errors"></div>
+
+        <div class="form-row">
+            <label asp-for="Email">Witch Mark (Email)</label>
+            <input asp-for="Email" type="email" autocomplete="email" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+
+        <div class="form-row">
+            <label asp-for="Password">Sealed Word (Password)</label>
+            <input asp-for="Password" type="password" autocomplete="current-password" />
+            <span asp-validation-for="Password" class="text-danger"></span>
+        </div>
+
+        <div class="rune-divider">✦ ✧ ✦</div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%">Unseal the Pages</button>
+    </form>
+</div>

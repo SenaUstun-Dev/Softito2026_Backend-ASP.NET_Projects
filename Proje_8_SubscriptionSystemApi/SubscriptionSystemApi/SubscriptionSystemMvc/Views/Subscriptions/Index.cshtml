@@ -1,0 +1,54 @@
+@model List<SubscriptionSystemMvc.Models.Subscription>
+@{
+    ViewData["Title"] = "Abonelikler";
+}
+<div class="card">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+        <h2>📄 Abonelikler</h2>
+        <a href="/Subscriptions/Create" class="btn btn-primary">+ Yeni Abonelik</a>
+    </div>
+    <form method="get" class="search-row">
+        <input type="text" name="search" value="@ViewBag.Search" placeholder="Müşteri adı veya tür ile ara..." />
+        <button type="submit" class="btn btn-info">Ara</button>
+        @if (!string.IsNullOrEmpty(ViewBag.Search as string))
+        {
+            <a href="/Subscriptions" class="btn btn-warning">Temizle</a>
+        }
+    </form>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Müşteri</th>
+                <th>Tür</th>
+                <th>Başlangıç</th>
+                <th>Bitiş</th>
+                <th>Ücret</th>
+                <th>Durum</th>
+                <th>İşlemler</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (!Model.Any())
+            {
+                <tr><td colspan="8" style="text-align:center; color:#888; padding:20px;">Abonelik bulunamadı.</td></tr>
+            }
+            @foreach (var s in Model)
+            {
+                <tr>
+                    <td>@s.Id</td>
+                    <td>@s.CustomerFirstName @s.CustomerLastName</td>
+                    <td>@s.SubscriptionType</td>
+                    <td>@s.StartDate.ToString("dd.MM.yyyy")</td>
+                    <td>@s.EndDate.ToString("dd.MM.yyyy")</td>
+                    <td>@s.Price.ToString("N2") TL</td>
+                    <td><span class="@(s.IsActive ? "badge-active" : "badge-inactive")">@(s.IsActive ? "Aktif" : "Pasif")</span></td>
+                    <td>
+                        <a href="/Subscriptions/Edit/@s.Id" class="btn btn-warning">Düzenle</a>
+                        <a href="/Subscriptions/Delete/@s.Id" class="btn btn-danger">Sil</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

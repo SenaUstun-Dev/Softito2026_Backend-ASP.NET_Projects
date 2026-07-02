@@ -1,0 +1,52 @@
+@model List<SubscriptionSystemMvc.Models.Customer>
+@{
+    ViewData["Title"] = "Müşteriler";
+}
+<div class="card">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+        <h2>👥 Müşteriler</h2>
+        <a href="/Customers/Create" class="btn btn-primary">+ Yeni Müşteri</a>
+    </div>
+    <form method="get" class="search-row">
+        <input type="text" name="search" value="@ViewBag.Search" placeholder="Ad, soyad veya e-posta ile ara..." />
+        <button type="submit" class="btn btn-info">Ara</button>
+        @if (!string.IsNullOrEmpty(ViewBag.Search as string))
+        {
+            <a href="/Customers" class="btn btn-warning">Temizle</a>
+        }
+    </form>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Ad</th>
+                <th>Soyad</th>
+                <th>E-posta</th>
+                <th>Telefon</th>
+                <th>Durum</th>
+                <th>İşlemler</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (!Model.Any())
+            {
+                <tr><td colspan="7" style="text-align:center; color:#888; padding:20px;">Müşteri bulunamadı.</td></tr>
+            }
+            @foreach (var c in Model)
+            {
+                <tr>
+                    <td>@c.Id</td>
+                    <td>@c.FirstName</td>
+                    <td>@c.LastName</td>
+                    <td>@c.Email</td>
+                    <td>@(c.PhoneNumber ?? "-")</td>
+                    <td><span class="@(c.IsActive ? "badge-active" : "badge-inactive")">@(c.IsActive ? "Aktif" : "Pasif")</span></td>
+                    <td>
+                        <a href="/Customers/Edit/@c.Id" class="btn btn-warning">Düzenle</a>
+                        <a href="/Customers/Delete/@c.Id" class="btn btn-danger">Sil</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

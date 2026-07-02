@@ -1,0 +1,66 @@
+﻿@{
+    ViewData["Title"] = "Mannequin";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4">
+
+    <h2>Mannequin Studio</h2>
+
+    <div class="card shadow-sm p-3 mb-4">
+        <div class="row">
+            <div class="col-md-6 mb-2">
+                <label class="fw-bold">Select User</label>
+                <select id="userSelect" class="form-control"></select>
+            </div>
+            <div class="col-md-6 mb-2">
+                <label class="fw-bold">Select Wardrobe</label>
+                <select id="wardrobeSelect" class="form-control" disabled>
+                    <option value="">Select Wardrobe (Choose User First)</option>
+                </select>
+            </div>
+            <div class="col-md-6 mb-2">
+                <button id="btnExportPdf" class="btn btn-lg btn-success shadow">
+                    <i class="bi bi-file-earmark-pdf"></i> Kombini PDF Olarak İndir
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="row text-center">
+        <div class="col-md-3">
+            <div class="card p-3 shadow-sm">
+                <h5>Head</h5>
+                <select id="headSelect" class="form-control mb-2"></select>
+                <div id="headBox" class="clothing-box"></div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card p-3 shadow-sm">
+                <h5>Body</h5>
+                <select id="bodySelect" class="form-control mb-2"></select>
+                <div id="bodyBox" class="clothing-box"></div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card p-3 shadow-sm">
+                <h5>Leg</h5>
+                <select id="legSelect" class="form-control mb-2"></select>
+                <div id="legBox" class="clothing-box"></div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card p-3 shadow-sm">
+                <h5>Foot</h5>
+                <select id="footSelect" class="form-control mb-2"></select>
+                <div id="footBox" class="clothing-box"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script src="~/js/custom.js"></script>

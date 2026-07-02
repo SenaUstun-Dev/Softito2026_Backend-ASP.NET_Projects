@@ -1,0 +1,44 @@
+﻿@page
+@model RazorPagePractice.Pages.Yonetmenler.IndexModel
+
+<div class="container page-anim">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="page-title">🎬 Yönetmenler</h2>
+        <a class="btn btn-primary" href="/Yonetmenler/Create">
+            + Yönetmen Ekle
+        </a>
+    </div>
+
+    <div class="table-responsive-wrapper">
+        <table class="table-modern">
+            <thead>
+                <tr>
+                    <th style="width: 10%;">ID</th>
+                    <th style="width: 45%;">Ad Soyad</th>
+                    <th style="width: 20%;">Ülke</th>
+                    <th style="width: 25%; text-align: right;">İşlem</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.listele)
+                {
+                    <tr>
+                        <td><span class="badge-id">#@item.YonetmenId</span></td>
+                        <td class="fw-semibold">@item.AdSoyad</td>
+                        <td>
+                            <span class="badge-custom bg-success bg-opacity-10 text-success border border-success border-opacity-20">
+                                @item.Ulke
+                            </span>
+                        </td>
+                        <td style="text-align: right;">
+                            <a class="btn btn-primary btn-sm me-1" href="/Yonetmenler/Edit?ID=@item.YonetmenId">Edit</a>
+                            <a class="btn btn-danger btn-sm" href="/Yonetmenler/Delete?ID=@item.YonetmenId">Delete</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+</div>

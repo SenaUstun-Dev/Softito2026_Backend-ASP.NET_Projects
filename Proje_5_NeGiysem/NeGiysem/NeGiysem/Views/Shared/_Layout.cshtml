@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewData["Title"] - NeGiysem</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+
+            <a class="navbar-brand" href="/">NeGiysem</a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="nav">
+
+                <ul class="navbar-nav ms-auto">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="/Home/Index">Home</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="/User/Index">Users</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="/Wardrobe/Index">Wardrobes</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="/Clothing/Index">Clothing</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link text-info fw-bold" href="/Report/Index">Reports</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link btn btn-warning text-dark ms-2 px-3"
+                           href="/Mannequin/Index">
+                            Mannequin
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+    </nav>
+
+    <div class="container mt-3">
+        @RenderBody()
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @section Scripts {
+        <script src="~/js/custom.js"></script>
+    }
+
+</body>
+</html>

@@ -1,0 +1,121 @@
+﻿@{
+    ViewData["Title"] = "Clothing";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div class="container mt-4">
+
+    <h2>Clothing</h2>
+
+    <div class="card shadow-sm p-3 mb-3 bg-light">
+        <div class="row align-items-center">
+            <div class="col-md-3">
+                <label class="fw-bold mb-1">Filter by User:</label>
+                <select id="filterClothingUserSelect" class="form-control">
+                    <option value="">All Users</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="fw-bold mb-1">Filter by Type:</label>
+                <select id="filterClothingTypeSelect" class="form-control">
+                    <option value="">All Types</option>
+                    <option value="Head">Head</option>
+                    <option value="Body">Body</option>
+                    <option value="Leg">Leg</option>
+                    <option value="Foot">Foot</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="fw-bold mb-1">Go to Wardrobes of User:</label>
+                <select id="goToUserWardrobeSelect" class="form-control">
+                    <option value="">Select User to View...</option>
+                </select>
+            </div>
+            <div class="col-md-3 text-end mt-4">
+                <button class="btn btn-primary" id="btnAddClothing">
+                    + Add Clothing
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="card shadow-sm">
+        <div class="card-body p-0">
+
+            <table class="table table-hover text-center mb-0">
+                <thead>
+                    <tr>
+                        <th>Id</th>
+                        <th>Name</th>
+                        <th>Type</th>
+                        <th>Color</th>
+                        <th>Length</th>
+                        <th>User</th>
+                        <th>Wardrobes</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="clothingTable"></tbody>
+            </table>
+
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="clothingModal">
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5>Clothing</h5>
+            </div>
+
+            <div class="modal-body">
+
+                <input type="hidden" id="ClothingId"/>
+
+                <input class="form-control mb-2" id="ClothingName" placeholder="Name"/>
+                <select class="form-control mb-2" id="Type">
+
+                    <option value="">Select Type</option>
+
+                    <option value="Head">Head</option>
+
+                    <option value="Body">Body</option>
+
+                    <option value="Leg">Leg</option>
+
+                    <option value="Foot">Foot</option>
+
+                </select>
+                <input class="form-control mb-2" id="Color" placeholder="Color"/>
+                <input class="form-control mb-2" id="Length" placeholder="Length"/>
+
+                <div class="mb-2">
+                    <label class="form-label fw-bold">Select Clothing Image</label>
+                    <input type="file" id="ImageFile" class="form-control" accept="image/*" />
+
+                    <input type="hidden" id="ImagePath" />
+                </div>
+                <select class="form-control mb-2" id="ClothingUserSelect"></select>
+                <label>Wardrobes</label>
+
+                <select class="form-control mb-2"
+                        id="WardrobeMultiSelect"
+                        multiple>
+                </select>
+
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-success" id="btnSaveClothing">Save</button>
+                <button class="btn btn-warning" id="btnUpdateClothing" style="display:none;">Update</button>
+                <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script src="~/js/custom.js"></script>

@@ -1,0 +1,20 @@
+@model SubscriptionSystemMvc.Models.LoginViewModel
+@{
+    ViewData["Title"] = "Giriş Yap";
+}
+<div class="card" style="max-width:420px; margin:40px auto;">
+    <h2>🔐 Giriş Yap</h2>
+    <form asp-action="Login" method="post">
+        <div asp-validation-summary="ModelOnly" class="alert-danger"></div>
+        <label>E-posta</label>
+        <input asp-for="Email" type="email" placeholder="ornek@email.com" />
+        <span asp-validation-for="Email" class="text-danger"></span>
+        <label>Şifre</label>
+        <input asp-for="Password" type="password" placeholder="••••••••" />
+        <span asp-validation-for="Password" class="text-danger"></span>
+        <button type="submit" class="btn btn-primary" style="width:100%; padding:10px; margin-top:8px; font-size:15px;">Giriş Yap</button>
+    </form>
+    <p style="margin-top:14px; text-align:center; font-size:13px;">
+        Hesabınız yok mu? <a href="/Account/Register">Kayıt Olun</a>
+    </p>
+</div>

@@ -1,0 +1,49 @@
+﻿@model Dapper_MagicShop.ViewModels.RegisterViewModel
+@{ ViewData["Title"] = "Join the Coven"; }
+
+<div class="parchment-card">
+    <h2>Join the Coven</h2>
+    <p class="sub">Inscribe your name into the registry</p>
+
+    <form asp-action="Register" method="post">
+        <div asp-validation-summary="All" class="validation-summary-errors"></div>
+
+        <div class="form-row">
+            <label asp-for="FirstName">Given Name</label>
+            <input asp-for="FirstName" />
+            <span asp-validation-for="FirstName" class="text-danger"></span>
+        </div>
+
+        <div class="form-row">
+            <label asp-for="LastName">Lineage Name</label>
+            <input asp-for="LastName" />
+            <span asp-validation-for="LastName" class="text-danger"></span>
+        </div>
+
+        <div class="form-row">
+            <label asp-for="Email">Witch Mark (Email)</label>
+            <input asp-for="Email" type="email" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+
+        <div class="form-row">
+            <label asp-for="Password">Sealed Word (Password)</label>
+            <input asp-for="Password" type="password" />
+            <span asp-validation-for="Password" class="text-danger"></span>
+        </div>
+
+        <div class="form-row">
+            <label asp-for="Role">Order of the Craft</label>
+            <select asp-for="Role">
+                <option value="">— Choose your path —</option>
+                <option value="Teacher">Teacher (Master Witch)</option>
+                <option value="Student">Student (Apprentice)</option>
+            </select>
+            <span asp-validation-for="Role" class="text-danger"></span>
+        </div>
+
+        <div class="rune-divider">✦ ✧ ✦</div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%">Seal My Oath</button>
+    </form>
+</div>

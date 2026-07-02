@@ -1,0 +1,62 @@
+﻿@model Dapper_MagicShop.ViewModels.RegisterViewModel
+@{
+    ViewData["Title"] = "Enroll Apprentice";
+}
+
+<div class="page-header">
+    <h1 class="page-title">🧙‍♀ Enroll Apprentice</h1>
+</div>
+
+<div class="parchment-card" style="max-width:560px">
+    <form asp-action="CreateStudent" method="post">
+        <div asp-validation-summary="All" class="validation-summary-errors"></div>
+        <input type="hidden" asp-for="Role" value="Student" />
+
+        <div class="form-row">
+            <label asp-for="FirstName">Given Name</label>
+            <input asp-for="FirstName" required />
+            <span asp-validation-for="FirstName" class="text-danger"></span>
+        </div>
+
+        <div class="form-row">
+            <label asp-for="LastName">Lineage Name</label>
+            <input asp-for="LastName" required />
+            <span asp-validation-for="LastName" class="text-danger"></span>
+        </div>
+
+        <div class="form-row">
+            <label asp-for="Email">Witch Mark (Email)</label>
+            <input asp-for="Email" type="email" required />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+
+        <div class="form-row">
+            <label asp-for="Password">Sealed Word (Password)</label>
+            <input asp-for="Password" type="password" required />
+            <span asp-validation-for="Password" class="text-danger"></span>
+        </div>
+
+        <div class="rune-divider">✦ Bindings (Optional) ✦</div>
+
+        <div class="form-row">
+            <label for="atelierId">Atelier</label>
+            <select name="atelierId" id="atelierId"
+                    asp-items="@(new SelectList(ViewBag.Ateliers, "Id", "Name"))">
+                <option value="">— Unassigned —</option>
+            </select>
+        </div>
+
+        <div class="form-row">
+            <label for="mentorId">Mentor</label>
+            <select name="mentorId" id="mentorId"
+                    asp-items="@(new SelectList(ViewBag.Teachers, "Id", "FullName"))">
+                <option value="">— Unbound —</option>
+            </select>
+        </div>
+
+        <div class="rune-divider">✦ ✧ ✦</div>
+
+        <button type="submit" class="btn btn-primary">Enroll Apprentice</button>
+        <a asp-action="Students" class="btn">Cancel</a>
+    </form>
+</div>

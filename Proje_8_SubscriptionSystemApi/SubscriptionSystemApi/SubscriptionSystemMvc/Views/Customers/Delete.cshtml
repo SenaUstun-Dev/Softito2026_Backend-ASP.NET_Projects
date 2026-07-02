@@ -1,0 +1,21 @@
+@model SubscriptionSystemMvc.Models.Customer
+@{
+    ViewData["Title"] = "Müşteri Sil";
+}
+<div class="card" style="max-width:500px; margin:0 auto;">
+    <h2>🗑️ Müşteri Silme Onayı</h2>
+    <p style="margin-bottom:16px; color:#555;">
+        Aşağıdaki müşteriyi silmek istediğinizden emin misiniz?
+    </p>
+    <table style="margin-bottom:20px;">
+        <tr><td><strong>Ad Soyad:</strong></td><td>@Model.FirstName @Model.LastName</td></tr>
+        <tr><td><strong>E-posta:</strong></td><td>@Model.Email</td></tr>
+        <tr><td><strong>Telefon:</strong></td><td>@(Model.PhoneNumber ?? "-")</td></tr>
+    </table>
+    <form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+        <div style="display:flex; gap:10px;">
+            <button type="submit" class="btn btn-danger">Evet, Sil</button>
+            <a href="/Customers" class="btn btn-warning">İptal</a>
+        </div>
+    </form>
+</div>

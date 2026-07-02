@@ -1,0 +1,32 @@
+﻿@model BorrowBookManager.Models.Author
+
+@{
+    ViewData["Title"] = "Delete Author";
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6">
+        <div class="page-card border border-danger">
+            <div class="text-center text-danger mb-4">
+                <i class="bi bi-exclamation-triangle" style="font-size: 3rem;"></i>
+                <h4 class="fw-bold mt-2">Are you sure?</h4>
+                <p class="text-muted small">You are about to delete this author permanently.</p>
+            </div>
+
+            <div class="bg-light p-3 rounded mb-4 text-center">
+                <h5 class="fw-bold mb-1">@Model.Name</h5>
+                <span class="text-secondary small"><i class="bi bi-geo-alt me-1"></i>@Model.Country</span>
+            </div>
+
+            <form asp-action="Delete" method="post">
+                <input type="hidden" asp-for="AuthorId" />
+                <div class="d-flex gap-2">
+                    <a asp-action="Index" class="btn btn-outline-secondary flex-grow-1">Cancel</a>
+                    <button type="submit" class="btn btn-danger flex-grow-1 fw-semibold">
+                        <i class="bi bi-trash me-1"></i> Delete Author
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,35 @@
+﻿@model IEnumerable<Dapper_MagicShop.Models.Teacher>
+@{
+    ViewData["Title"] = "Teachers";
+}
+
+<div class="page-header">
+    <h2>📖 Teachers</h2>
+    <p class="muted">Masters of the craft</p>
+</div>
+
+<table class="ink-table">
+    <thead>
+        <tr>
+            <th>Full Name</th>
+            <th>Email</th>
+            <th>Registered</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var t in Model)
+        {
+            <tr>
+                <td>@t.FirstName @t.LastName</td>
+                <td>@t.Email</td>
+                <td>@t.CreatedAt.ToString("dd MMM yyyy")</td>
+                <td>
+                    <a asp-action="AssignAtelier" asp-route-witchId="@t.Id" class="btn-ink btn-sm">
+                        Assign to Atelier
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

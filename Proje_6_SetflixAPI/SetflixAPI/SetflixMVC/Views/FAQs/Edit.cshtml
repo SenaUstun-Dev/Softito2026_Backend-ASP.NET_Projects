@@ -1,0 +1,45 @@
+﻿@model SetflixMVC.Models.FAQ
+@{
+    ViewData["Title"] = "SSS Düzenle";
+}
+
+<div class="page-header">
+    <div class="page-header-left">
+        <div class="page-breadcrumb"><a href="/">Ana Sayfa</a> <span>›</span> <a href="@Url.Action("Index")">SSS</a> <span>›</span> <span>Düzenle</span></div>
+        <h1>Soruyu Düzenle</h1>
+        <p style="max-width:500px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">@Model.Question</p>
+    </div>
+</div>
+
+<div class="form-container">
+    @Html.ValidationSummary(true, "", new { @class = "validation-summary-errors" })
+    <form asp-action="Edit" method="post">
+        <input asp-for="Id" type="hidden" />
+        <div class="form-group">
+            <label asp-for="Category">Kategori</label>
+            <input asp-for="Category" class="form-control" />
+            <span asp-validation-for="Category" class="field-validation-error"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Question">Soru</label>
+            <input asp-for="Question" class="form-control" />
+            <span asp-validation-for="Question" class="field-validation-error"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Answer">Cevap</label>
+            <textarea asp-for="Answer" class="form-control" style="min-height:140px"></textarea>
+            <span asp-validation-for="Answer" class="field-validation-error"></span>
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">✓ Güncelle</button>
+            <a href="@Url.Action("Index")" class="btn btn-secondary">İptal</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+}

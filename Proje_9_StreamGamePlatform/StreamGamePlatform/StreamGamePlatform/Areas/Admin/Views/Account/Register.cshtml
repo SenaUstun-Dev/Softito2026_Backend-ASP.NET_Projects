@@ -1,0 +1,68 @@
+@model RegisterVM
+@{
+    ViewData["Title"] = "Yönetici Kaydı";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-5">
+        <div class="card p-4" style="border: 1px solid #c0392b;">
+            <div class="text-center mb-4">
+                <h3 class="text-danger"><i class="bi bi-person-plus-fill"></i> Yönetici Kaydı</h3>
+                <small class="text-muted">Sisteme yeni bir yönetici/admin yetkilisi ekleyin.</small>
+            </div>
+            
+            <form asp-action="Register" method="post">
+                @Html.AntiForgeryToken()
+                <div asp-validation-summary="All" class="text-danger mb-3"></div>
+                
+                <div class="row">
+                    <div class="col-6 mb-3">
+                        <label asp-for="Name" class="form-label">Ad</label>
+                        <input asp-for="Name" class="form-control" placeholder="Adınız" required />
+                        <span asp-validation-for="Name" class="text-danger"></span>
+                    </div>
+                    <div class="col-6 mb-3">
+                        <label asp-for="Surname" class="form-label">Soyad</label>
+                        <input asp-for="Surname" class="form-control" placeholder="Soyadınız" required />
+                        <span asp-validation-for="Surname" class="text-danger"></span>
+                    </div>
+                </div>
+                
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label">Yönetici E-posta</label>
+                    <input asp-for="Email" class="form-control" placeholder="admin@stream.com" required />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+                
+                <div class="mb-3">
+                    <label asp-for="Password" class="form-label">Şifre</label>
+                    <input asp-for="Password" class="form-control" type="password" required />
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                </div>
+                
+                <div class="mb-3">
+                    <label asp-for="ConfirmPassword" class="form-label">Şifre Tekrarı</label>
+                    <input asp-for="ConfirmPassword" class="form-control" type="password" required />
+                    <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                </div>
+                
+                <button type="submit" class="btn btn-danger w-100 mb-3 py-2">
+                    <i class="bi bi-shield-check"></i> Yetkili Kaydını Tamamla ve Giriş Yap
+                </button>
+                
+                <div class="text-center mb-3">
+                    <a asp-action="Login" class="text-warning text-decoration-none">
+                        <i class="bi bi-box-arrow-in-right"></i> Zaten yönetici misiniz? Giriş yapın
+                    </a>
+                </div>
+                <hr style="border-color: #2a475e;" />
+                <div class="text-center">
+                    <a asp-area="" asp-controller="Account" asp-action="Register" class="text-info text-decoration-none">
+                        <i class="bi bi-person-plus"></i> Kullanıcı Kaydına Dön
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

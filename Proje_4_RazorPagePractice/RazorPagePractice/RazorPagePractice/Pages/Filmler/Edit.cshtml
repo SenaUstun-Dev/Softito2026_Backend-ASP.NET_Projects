@@ -1,0 +1,39 @@
+﻿@page
+@model RazorPagePractice.Pages.Filmler.EditModel
+@{
+}
+
+<h2>Film Düzenle</h2>
+
+<form method="post">
+
+    <input type="hidden" name="FilmId"
+           value="@Model.film.FilmId" />
+
+    <div class="mb-3">
+        <label>Film Adı</label>
+        <input class="form-control"
+               name="FilmAdi"
+               value="@Model.film.FilmAdi" />
+    </div>
+
+    <div class="mb-3">
+        <label>Tür</label>
+        <input class="form-control"
+               name="Tur"
+               value="@Model.film.Tur" />
+    </div>
+
+    <div class="mb-3">
+        <label>Yıl</label>
+        <input class="form-control"
+               name="Yil"
+               value="@Model.film.Yil" />
+    </div>
+
+    <button type="submit"
+            class="btn btn-primary">
+        Güncelle
+    </button>
+
+</form>

@@ -1,0 +1,89 @@
+@model IEnumerable<Game>
+@{
+    ViewData["Title"] = "Oyun Yönetimi";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2><i class="bi bi-joystick"></i> Oyun Yönetimi</h2>
+    <a asp-action="Crup" class="btn btn-steam"><i class="bi bi-plus-circle"></i> Yeni Oyun Ekle</a>
+</div>
+
+<hr style="border-color: #2a475e;" />
+
+<div class="row mb-4">
+    <div class="col-md-6">
+        <form asp-action="Index" method="get" class="d-flex">
+            <input type="text" name="searchTerm" class="form-control me-2" placeholder="Oyun adı ile ara..." value="@ViewBag.SearchTerm" />
+            <button type="submit" class="btn btn-steam"><i class="bi bi-search"></i></button>
+            @if (!string.IsNullOrEmpty(ViewBag.SearchTerm))
+            {
+                <a asp-action="Index" class="btn btn-outline-secondary ms-2">Temizle</a>
+            }
+        </form>
+    </div>
+</div>
+
+<table class="table table-bordered table-hover">
+    <thead>
+        <tr>
+            <th>Resim</th>
+            <th>Oyun Adı</th>
+            <th>Kategori</th>
+            <th>Fiyat</th>
+            <th>Yapımcı / Yayıncı</th>
+            <th>Yayınlanma Tarihi</th>
+            <th>Aktif Mi?</th>
+            <th>İşlemler</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.Any())
+        {
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td style="width: 100px;">
+                        @if (!string.IsNullOrEmpty(item.HeaderImage))
+                        {
+                            <img src="@item.HeaderImage" alt="@item.Title" style="max-width: 80px; border-radius: 4px;" />
+                        }
+                        else
+                        {
+                            <div class="text-center bg-secondary py-2 rounded" style="width: 80px; font-size: 0.8rem;">Görsel Yok</div>
+                        }
+                    </td>
+                    <td><strong>@item.Title</strong></td>
+                    <td>@(item.Category?.Name ?? "Belirtilmemiş")</td>
+                    <td>@(item.Price == 0 ? "Ücretsiz" : item.Price.ToString("C2"))</td>
+                    <td>@item.Developer / @item.Publisher</td>
+                    <td>@item.ReleaseDate.ToString("dd.MM.yyyy")</td>
+                    <td>
+                        @if (item.IsActive)
+                        {
+                            <span class="badge bg-success">Aktif</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-danger">Pasif</span>
+                        }
+                    </td>
+                    <td>
+                        <a asp-action="Crup" asp-route-id="@item.Id" class="btn btn-sm btn-warning mb-1">
+                            <i class="bi bi-pencil"></i> Düzenle
+                        </a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger mb-1"
+                           onclick="return confirm('Bu oyunu silmek istediğinizden emin misiniz?')">
+                            <i class="bi bi-trash"></i> Sil
+                        </a>
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="8" class="text-center text-muted">Kayıtlı oyun bulunamadı.</td>
+            </tr>
+        }
+    </tbody>
+</table>

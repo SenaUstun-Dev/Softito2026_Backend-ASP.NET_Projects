@@ -1,0 +1,193 @@
+@model Dapper_MagicShop.ViewModels.AdminReportViewModel
+@{
+    ViewData["Title"] = "Grimoire Analytics";
+}
+
+<div class="page-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
+    <div>
+        <span class="page-kicker">✦ Grimoire Analytics ✦</span>
+        <h2>Sanctum Reports</h2>
+        <p class="muted">Live aggregates and metrics pulled from the database</p>
+    </div>
+    <div>
+        <a href="/Admin/ExportExcel" style="background-color: #28a745; color: white; padding: 10px 15px; text-decoration: none; border-radius: 4px; font-weight: bold; margin-right: 10px; display: inline-block;">Excel Raporu İndir</a>
+        <a href="/Admin/ExportPdf" style="background-color: #dc3545; color: white; padding: 10px 15px; text-decoration: none; border-radius: 4px; font-weight: bold; display: inline-block;">PDF Raporu İndir</a>
+    </div>
+</div>
+
+<div class="ink-divider"></div>
+
+<!-- REPORT 1: Atelier Performance -->
+<div class="parchment-card" style="margin-bottom:30px">
+    <h3 style="color:#d4af37">🏛 Atelier Output & Apprentices</h3>
+    <p class="muted" style="font-size:0.9rem">Lists all ateliers with active apprentices and counts their total discovered spells (having at least 1 apprentice).</p>
+    
+    @if (!Model.AtelierAverages.Any())
+    {
+        <p class="small text-danger">No active ateliers with apprentices found.</p>
+    }
+    else
+    {
+        <table class="ink-table">
+            <thead>
+                <tr>
+                    <th>Atelier</th>
+                    <th>Location</th>
+                    <th>Apprentices Count</th>
+                    <th>Spells Discovered</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var row in Model.AtelierAverages)
+                {
+                    <tr>
+                        <td><strong>@row.AtelierName</strong></td>
+                        <td>@row.Location</td>
+                        <td>@row.ApprenticeCount</td>
+                        <td>@row.TotalSpellsDiscovered</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>
+
+<!-- REPORT 2: Forbidden Spells by Teacher -->
+<div class="parchment-card" style="margin-bottom:30px">
+    <h3 style="color:#cf5c5c">⛔ Forbidden Spells by Teacher</h3>
+    <p class="muted" style="font-size:0.9rem">Displays teachers who have discovered at least one forbidden spell, along with their total spell discoveries.</p>
+    
+    @if (!Model.ForbiddenSpells.Any())
+    {
+        <p class="small muted">No forbidden spells registered in the grimoire yet.</p>
+    }
+    else
+    {
+        <table class="ink-table">
+            <thead>
+                <tr>
+                    <th>Teacher Name</th>
+                    <th>Total Spells</th>
+                    <th>Forbidden Spells</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var row in Model.ForbiddenSpells)
+                {
+                    <tr>
+                        <td>@row.TeacherName</td>
+                        <td>@row.TotalSpells</td>
+                        <td style="color:#cf5c5c; font-weight:bold;">@row.ForbiddenSpellCount</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>
+
+<!-- REPORT 3: Mentor Apprentices Counts -->
+<div class="parchment-card" style="margin-bottom:30px">
+    <h3 style="color:#a872e4">🔮 Mentor Bonds & Apprentices</h3>
+    <p class="muted" style="font-size:0.9rem">Lists teachers with the number of bound apprentices under their guidance (having at least 1 apprentice).</p>
+    
+    @if (!Model.MentorApprentices.Any())
+    {
+        <p class="small muted">No mentors with bound apprentices found.</p>
+    }
+    else
+    {
+        <table class="ink-table">
+            <thead>
+                <tr>
+                    <th>Mentor Name</th>
+                    <th>Apprentices Bound</th>
+                    <th>Apprentice Spread (Avg Id)</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var row in Model.MentorApprentices)
+                {
+                    <tr>
+                        <td>@row.MentorName</td>
+                        <td>@row.ApprenticeCount</td>
+                        <td>@row.AverageApprenticeId.ToString("F2")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>
+
+<!-- REPORT 4: Spell Intensity Analysis by Element -->
+<div class="parchment-card" style="margin-bottom:30px">
+    <h3 style="color:#52a8ff">🜛 Element Dynamics</h3>
+    <p class="muted" style="font-size:0.9rem">Aggregates spell metrics grouped by their base elements (Fire, Water, etc.). Shows average ink intensity and total forbidden count.</p>
+    
+    @if (!Model.SpellIntensity.Any())
+    {
+        <p class="small muted">No spells inscribed in the grimoire.</p>
+    }
+    else
+    {
+        <table class="ink-table">
+            <thead>
+                <tr>
+                    <th>Base Element</th>
+                    <th>Total Spells</th>
+                    <th>Average Intensity</th>
+                    <th>Forbidden Count</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var row in Model.SpellIntensity)
+                {
+                    <tr>
+                        <td><strong>@row.BaseElement</strong></td>
+                        <td>@row.SpellCount</td>
+                        <td>@row.AverageIntensity.ToString("F2") / 3.0</td>
+                        <td>@row.ForbiddenCount</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>
+
+<!-- REPORT 5: Inactive Witches -->
+<div class="parchment-card" style="margin-bottom:30px">
+    <h3 style="color:#808080">⚖ Inactive Witches / Unbound Registries</h3>
+    <p class="muted" style="font-size:0.9rem">Identifies teachers with no spells discovered, and apprentice students with no mentor assigned.</p>
+    
+    @if (!Model.InactiveWitches.Any())
+    {
+        <p class="small text-success">All witches are active and properly bound!</p>
+    }
+    else
+    {
+        <table class="ink-table">
+            <thead>
+                <tr>
+                    <th>Witch Name</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Registered Since</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var row in Model.InactiveWitches)
+                {
+                    <tr>
+                        <td>@row.WitchName</td>
+                        <td>@row.Email</td>
+                        <td><span class="badge">@row.Role</span></td>
+                        <td>@row.CreatedAt.ToString("dd MMM yyyy")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>
+
+<div style="margin-top:20px;">
+    <a asp-action="Index" class="btn">Back to Sanctum</a>
+</div>

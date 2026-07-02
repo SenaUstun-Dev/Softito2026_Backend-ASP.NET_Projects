@@ -1,0 +1,36 @@
+@model IEnumerable<Category>
+@{ ViewData["Title"] = "Kategori Yönetimi"; }
+
+<h2><i class="bi bi-tags"></i> Kategori Yönetimi</h2>
+<a asp-action="Crup" class="btn btn-steam mb-3"><i class="bi bi-plus-circle"></i> Yeni Kategori</a>
+<hr style="border-color: #2a475e;" />
+
+<table class="table table-bordered table-hover">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Kategori Adı</th>
+            <th>Açıklama</th>
+            <th>İşlemler</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Id</td>
+                <td>@item.Name</td>
+                <td>@item.Description</td>
+                <td>
+                    <a asp-action="Crup" asp-route-id="@item.Id" class="btn btn-sm btn-warning">
+                        <i class="bi bi-pencil"></i> Düzenle
+                    </a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger"
+                       onclick="return confirm('Bu kategoriyi silmek istediğinizden emin misiniz?')">
+                        <i class="bi bi-trash"></i> Sil
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="SetflixAPI/SetflixAPI.csproj" />
+  <Project Path="SetflixMVC/SetflixMVC.csproj" />
+</Solution>

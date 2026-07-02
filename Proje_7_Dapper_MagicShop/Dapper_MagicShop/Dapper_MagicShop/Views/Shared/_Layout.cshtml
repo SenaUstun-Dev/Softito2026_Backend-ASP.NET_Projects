@@ -1,0 +1,55 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] — Atelier Grimoire</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <nav class="grimoire-nav">
+        <a asp-controller="Home" asp-action="Index" class="grimoire-brand">🔮 Atelier Grimoire</a>
+
+        <ul>
+            @if (User.Identity != null && User.Identity.IsAuthenticated)
+            {
+                <li><a asp-controller="Spell" asp-action="Index">Spells</a></li>
+                <li><a asp-controller="Atelier" asp-action="Index">Ateliers</a></li>
+                <li class="dropdown">
+                    <a href="#">Witches ▾</a>
+                    <div class="dropdown-menu">
+                        <a asp-controller="Witch" asp-action="Teachers">Teachers</a>
+                        <a asp-controller="Witch" asp-action="Students">Students</a>
+                    </div>
+                </li>
+                @if (User.IsInRole("Teacher"))
+                {
+                    <li><a asp-controller="Admin" asp-action="Index">Admin Panel</a></li>
+                }
+                <li class="nav-user">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M3 21l9-9 3 3-9 9H3v-3zm12.5-12.5l3 3 2-2a2.1 2.1 0 0 0-3-3l-2 2z" />
+                    </svg>
+                    <span>@User.Identity.Name</span>
+                </li>
+                <li>
+                    <form asp-controller="Account" asp-action="Logout" method="post" class="inline-form">
+                        <button type="submit" class="btn-logout">Logout</button>
+                    </form>
+                </li>
+            }
+            else
+            {
+                <li><a asp-controller="Account" asp-action="Login">Login</a></li>
+                <li><a asp-controller="Account" asp-action="Register">Register</a></li>
+            }
+        </ul>
+    </nav>
+
+    <main class="grimoire-main">
+        @RenderBody()
+    </main>
+
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

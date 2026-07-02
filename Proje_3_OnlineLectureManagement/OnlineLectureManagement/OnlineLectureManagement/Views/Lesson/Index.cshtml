@@ -1,0 +1,195 @@
+@model IEnumerable<OnlineLectureManagement.Model.Models.Lesson>
+
+@{
+    ViewData["Title"] = "Ders Listesi";
+}
+
+<style>
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+    }
+
+    .page-title {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: #1e293b;
+    }
+
+    .table-container {
+        background-color: #ffffff;
+        border-radius: 8px;
+        padding: 1.5rem;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+        overflow-x: auto;
+    }
+
+    .custom-table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+        font-size: 0.95rem;
+    }
+
+        .custom-table th {
+            background-color: #f8fafc;
+            color: #64748b;
+            font-weight: 600;
+            padding: 1rem;
+            border-bottom: 2px solid #edf2f7;
+        }
+
+        .custom-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #edf2f7;
+            color: #334155;
+            vertical-align: middle;
+        }
+
+        .custom-table tbody tr:hover {
+            background-color: #f8fafc;
+        }
+
+    .program-badge {
+        display: inline-block;
+        padding: 0.25rem 0.75rem;
+        border-radius: 6px;
+        font-size: 0.85rem;
+        font-weight: 500;
+        background-color: #f1f5f9;
+        color: #475569;
+        border: 1px solid #e2e8f0;
+    }
+
+    .date-text {
+        font-size: 0.9rem;
+        color: #0f172a;
+        font-weight: 500;
+    }
+
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.5rem 1rem;
+        border-radius: 6px;
+        font-weight: 500;
+        font-size: 0.9rem;
+        cursor: pointer;
+        transition: all 0.2s;
+        border: none;
+    }
+
+    .btn-primary {
+        background-color: #0d6efd;
+        color: white;
+    }
+
+        .btn-primary:hover {
+            background-color: #0b5ed7;
+        }
+
+    .btn-sm {
+        padding: 0.35rem 0.75rem;
+        font-size: 0.85rem;
+    }
+
+    .btn-edit {
+        background-color: #fef3c7;
+        color: #d97706;
+    }
+
+        .btn-edit:hover {
+            background-color: #fde68a;
+        }
+
+    .btn-delete {
+        background-color: #fee2e2;
+        color: #dc2626;
+    }
+
+        .btn-delete:hover {
+            background-color: #fca5a5;
+        }
+
+    .action-group {
+        display: flex;
+        gap: 0.5rem;
+    }
+</style>
+
+<div class="page-header">
+    <h1 class="page-title">Ders Yönetimi</h1>
+    <a asp-action="Create" class="btn btn-primary">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2" /><line x1="16" y1="2" x2="16" y2="6" /><line x1="8" y1="2" x2="8" y2="6" /><line x1="3" y1="10" x2="21" y2="10" /><line x1="12" y1="14" x2="12" y2="20" /><line x1="9" y1="17" x2="15" y2="17" /></svg>
+        Yeni Ders Ekle
+    </a>
+</div>
+
+<form method="get" asp-action="Index" style="margin-bottom: 1.5rem; display: flex; gap: 0.5rem;">
+    <input type="text" name="search" value="@ViewBag.SearchTerm" placeholder="Ders adı ile ara..." style="max-width: 300px; padding: 0.5rem; border: 1px solid #cbd5e1; border-radius: 6px;" />
+    <button type="submit" class="btn btn-primary">Ara</button>
+    @if (!string.IsNullOrEmpty(ViewBag.SearchTerm as string))
+    {
+        <a asp-action="Index" class="btn" style="background-color: #e2e8f0; color: #475569; text-decoration: none;">Temizle</a>
+    }
+</form>
+
+<div class="table-container">
+    <table class="custom-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Ders Adı</th>
+                <th>Ders Tarihi ve Saati</th>
+                <th>Ait Olduğu Program</th>
+                <th style="width: 150px; text-align: center;">İşlemler</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null && Model.Any())
+            {
+                foreach (var lesson in Model)
+                {
+                    <tr>
+                        <td>#@lesson.LessonId</td>
+                        <td style="font-weight: 500;">@lesson.LessonName</td>
+                        <td class="date-text">
+                            @lesson.LessonDate.ToString("dd.MM.yyyy HH:mm")
+                        </td>
+                        <td>
+                            @if (lesson.CourseProgram != null)
+                            {
+                                <span class="program-badge">@lesson.CourseProgram.ProgramName</span>
+                            }
+                            else
+                            {
+                                <span class="program-badge" style="color: #94a3b8; font-style: italic;">Program Tanımsız (ID: @lesson.ProgramId)</span>
+                            }
+                        </td>
+                        <td>
+                            <div class="action-group">
+                                <a asp-action="Edit" asp-route-id="@lesson.LessonId" class="btn btn-sm btn-edit" title="Düzenle">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" /><path d="M18.5 2.5a2.121 2.121 0 1 1 3 3L12 15l-4 1 1-4 9.5-9.5z" /></svg>
+                                </a>
+                                <a asp-action="Delete" asp-route-id="@lesson.LessonId" class="btn btn-sm btn-delete" title="Sil" onclick="return confirm('@lesson.LessonName dersini silmek istediğinize emin misiniz?')">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="5" style="text-align: center; color: #94a3b8; padding: 2rem;">
+                        Sistemde kayıtlı ders bulunamadı.
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,33 @@
+﻿@model SetflixMVC.ViewModels.LoginViewModel
+
+<div style="max-width: 400px; margin: 50px auto; background: var(--bg-card); padding: 40px; border-radius: 8px;">
+    <h2 style="text-align: center; color: var(--setflix-yellow); font-weight: 900; margin-bottom: 30px;">SETFLIX GİRİŞ</h2>
+
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div style="background-color: rgba(229,9,20,0.1); border-left: 4px solid var(--danger); padding: 10px; margin-bottom: 20px; color: white;">
+            @Html.ValidationSummary(false, "", new { @class = "text-danger" })
+        </div>
+    }
+
+    <form action="/Account/Login" method="post" style="max-width: 100%; padding: 0; background: transparent;">
+        <label>Email</label>
+        <input type="text" name="Email" class="form-input" required />
+
+        <label>Şifre</label>
+        <input type="password" name="Password" class="form-input" required />
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <label style="margin: 0; display: flex; align-items: center; gap: 5px; color: var(--text-muted);">
+                <input type="checkbox" name="RememberMe" value="true" /> Beni Hatırla
+            </label>
+            <a href="/Account/VerifyEmail" style="color: var(--text-muted); font-size: 14px; text-decoration: none;">Şifremi Unuttum</a>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 16px; padding: 12px;">Giriş Yap</button>
+    </form>
+
+    <div style="margin-top: 20px; text-align: center; color: var(--text-muted);">
+        Hesabın yok mu? <a href="/Account/Register" style="color: white; font-weight: bold; text-decoration: none;">Şimdi Kaydol</a>
+    </div>
+</div>

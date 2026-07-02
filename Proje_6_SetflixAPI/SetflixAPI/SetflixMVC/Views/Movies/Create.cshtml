@@ -1,0 +1,72 @@
+﻿@model SetflixMVC.Models.Movie
+@{
+    ViewData["Title"] = "Yeni Film Ekle";
+}
+
+<div class="page-header">
+    <div class="page-header-left">
+        <div class="page-breadcrumb"><a href="/">Ana Sayfa</a> <span>›</span> <a href="@Url.Action("Index")">Filmler</a> <span>›</span> <span>Yeni Film</span></div>
+        <h1>Yeni Film Ekle</h1>
+    </div>
+</div>
+
+<div class="form-container">
+    @Html.ValidationSummary(true, "", new { @class = "validation-summary-errors" })
+    <form asp-action="Create" method="post">
+        <div class="form-group">
+            <label asp-for="Title">Film Adı</label>
+            <input asp-for="Title" class="form-control" placeholder="ör. Inception" />
+            <span asp-validation-for="Title" class="field-validation-error"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Description">Açıklama</label>
+            <textarea asp-for="Description" class="form-control" placeholder="Film hakkında kısa bir açıklama..."></textarea>
+            <span asp-validation-for="Description" class="field-validation-error"></span>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label asp-for="ReleaseYear">Yayın Yılı</label>
+                <input asp-for="ReleaseYear" class="form-control" type="number" placeholder="2024" min="1900" max="2100" />
+                <span asp-validation-for="ReleaseYear" class="field-validation-error"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="DurationMinutes">Süre (dakika)</label>
+                <input asp-for="DurationMinutes" class="form-control" type="number" placeholder="120" min="1" />
+                <span asp-validation-for="DurationMinutes" class="field-validation-error"></span>
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label asp-for="Genre">Tür</label>
+                <input asp-for="Genre" class="form-control" placeholder="ör. Aksiyon, Dram" />
+                <span asp-validation-for="Genre" class="field-validation-error"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ImdbRating">IMDB Puanı</label>
+                <input asp-for="ImdbRating" class="form-control" type="number" step="0.1" placeholder="8.5" min="0" max="10" />
+                <span asp-validation-for="ImdbRating" class="field-validation-error"></span>
+            </div>
+        </div>
+        <div class="form-group">
+            <label asp-for="CoverImageUrl">Kapak Görseli URL</label>
+            <input asp-for="CoverImageUrl" class="form-control" placeholder="https://..." />
+            <span asp-validation-for="CoverImageUrl" class="field-validation-error"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="VideoUrl">Video URL</label>
+            <input asp-for="VideoUrl" class="form-control" placeholder="https://..." />
+            <span asp-validation-for="VideoUrl" class="field-validation-error"></span>
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">✓ Kaydet</button>
+            <a href="@Url.Action("Index")" class="btn btn-secondary">İptal</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+}

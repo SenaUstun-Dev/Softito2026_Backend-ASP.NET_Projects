@@ -1,0 +1,31 @@
+﻿@{
+    ViewData["Title"] = "Admin Sanctum";
+}
+
+<div class="page-header">
+    <div>
+        <span class="page-kicker">✦ Master's Keep ✦</span>
+        <h1>Admin Sanctum</h1>
+        <p>Manage the apprentices and inspect the grimoire metrics</p>
+    </div>
+</div>
+
+<div class="ink-grid">
+    <div class="ink-card">
+        <h3>🧙‍♀ Manage Apprentices</h3>
+        <p class="muted">Enroll new students, edit their ateliers, delete obsolete registries, or bind them to a mentor.</p>
+        <div class="ink-divider"></div>
+        <div class="card-actions">
+            <a asp-action="Students" class="btn-ink">Open Registry</a>
+        </div>
+    </div>
+
+    <div class="ink-card">
+        <h3>📜 Grimoire Reports</h3>
+        <p class="muted">Inspect forbidden incantations, track atelier averages, examine spell elements and view inactive witches.</p>
+        <div class="ink-divider"></div>
+        <div class="card-actions">
+            <a asp-action="Reports" class="btn-ink">Inspect Reports</a>
+        </div>
+    </div>
+</div>

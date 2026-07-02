@@ -1,0 +1,55 @@
+@page
+@model RazorPagePractice.Pages.Filmler.IndexModel
+
+<div class="container page-anim">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="page-title">🎬 Film Listesi</h2>
+        <a class="btn btn-primary" href="/Filmler/Create">
+            + Film Ekle
+        </a>
+    </div>
+
+    <form method="get" style="margin-bottom: 1.5rem; display: flex; gap: 0.5rem;">
+        <input type="text" name="search" value="@Model.SearchTerm" placeholder="Film adı ile ara..." style="max-width: 300px; padding: 0.5rem; border: 1px solid #cbd5e1; border-radius: 6px; background-color: #212529; color: white;" />
+        <button type="submit" class="btn btn-primary">Ara</button>
+        @if (!string.IsNullOrEmpty(Model.SearchTerm))
+        {
+            <a href="/Filmler/Index" class="btn btn-secondary" style="text-decoration: none;">Temizle</a>
+        }
+    </form>
+
+    <div class="table-responsive-wrapper">
+        <table class="table-modern">
+            <thead>
+                <tr>
+                    <th style="width: 10%;">ID</th>
+                    <th style="width: 40%;">Film Adı</th>
+                    <th style="width: 15%;">Tür</th>
+                    <th style="width: 10%;">Yıl</th>
+                    <th style="width: 25%; text-align: right;">İşlem</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.listele)
+                {
+                    <tr>
+                        <td><span class="badge-id">#@item.FilmId</span></td>
+                        <td class="fw-semibold text-white">@item.FilmAdi</td>
+                        <td>
+                            <span class="badge-custom bg-warning bg-opacity-10 text-warning border border-warning border-opacity-20">
+                                @item.Tur
+                            </span>
+                        </td>
+                        <td class="text-muted">@item.Yil</td>
+                        <td style="text-align: right;">
+                            <a class="btn btn-primary btn-sm me-1" href="/Filmler/Edit?ID=@item.FilmId">Edit</a>
+                            <a class="btn btn-danger btn-sm" href="/Filmler/Delete?ID=@item.FilmId">Delete</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+</div>

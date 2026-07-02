@@ -1,0 +1,48 @@
+﻿@model SetflixMVC.ViewModels.RegisterViewModel
+
+<div style="max-width: 500px; margin: 40px auto; background: var(--bg-card); padding: 40px; border-radius: 8px;">
+    <h2 style="text-align: center; margin-bottom: 30px;">Kayıt Ol</h2>
+
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div style="background-color: rgba(229,9,20,0.1); border-left: 4px solid var(--danger); padding: 10px; margin-bottom: 20px; color: white;">
+            @Html.ValidationSummary(false, "", new { @class = "text-danger" })
+        </div>
+    }
+
+    <form action="/Account/Register" method="post" style="max-width: 100%; padding: 0; background: transparent;">
+        <div style="display: flex; gap: 15px;">
+            <div style="flex: 1;">
+                <label>Ad</label>
+                <input type="text" name="FirstName" class="form-input" required />
+            </div>
+            <div style="flex: 1;">
+                <label>Soyad</label>
+                <input type="text" name="LastName" class="form-input" required />
+            </div>
+        </div>
+
+        <label>Email</label>
+        <input type="text" name="Email" class="form-input" required />
+
+        <label>Üyelik Planı</label>
+        <select name="MembershipPlan" class="form-input" required>
+            <option value="Basic">Basic Plan</option>
+            <option value="Standard">Standard Plan</option>
+            <option value="Premium">Premium Plan</option>
+        </select>
+
+        <div style="display: flex; gap: 15px;">
+            <div style="flex: 1;">
+                <label>Şifre</label>
+                <input type="password" name="Password" class="form-input" required />
+            </div>
+            <div style="flex: 1;">
+                <label>Şifre Tekrar</label>
+                <input type="password" name="ConfirmPassword" class="form-input" required />
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 16px; padding: 12px;">Kayıt Ol</button>
+    </form>
+</div>

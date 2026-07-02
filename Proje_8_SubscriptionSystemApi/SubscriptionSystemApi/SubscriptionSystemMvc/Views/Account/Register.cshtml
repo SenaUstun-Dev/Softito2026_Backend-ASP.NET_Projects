@@ -1,0 +1,29 @@
+@model SubscriptionSystemMvc.Models.RegisterViewModel
+@{
+    ViewData["Title"] = "Kayıt Ol";
+}
+<div class="card" style="max-width:440px; margin:40px auto;">
+    <h2>📝 Kayıt Ol</h2>
+    <form asp-action="Register" method="post">
+        <div asp-validation-summary="ModelOnly" class="alert-danger"></div>
+        <label>Ad</label>
+        <input asp-for="FirstName" type="text" placeholder="Adınız" />
+        <span asp-validation-for="FirstName" class="text-danger"></span>
+        <label>Soyad</label>
+        <input asp-for="LastName" type="text" placeholder="Soyadınız" />
+        <span asp-validation-for="LastName" class="text-danger"></span>
+        <label>E-posta</label>
+        <input asp-for="Email" type="email" placeholder="ornek@email.com" />
+        <span asp-validation-for="Email" class="text-danger"></span>
+        <label>Şifre</label>
+        <input asp-for="Password" type="password" placeholder="••••••••" />
+        <span asp-validation-for="Password" class="text-danger"></span>
+        <label>Şifre Tekrar</label>
+        <input asp-for="ConfirmPassword" type="password" placeholder="••••••••" />
+        <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+        <button type="submit" class="btn btn-success" style="width:100%; padding:10px; margin-top:8px; font-size:15px;">Kayıt Ol</button>
+    </form>
+    <p style="margin-top:14px; text-align:center; font-size:13px;">
+        Hesabınız var mı? <a href="/Account/Login">Giriş Yapın</a>
+    </p>
+</div>

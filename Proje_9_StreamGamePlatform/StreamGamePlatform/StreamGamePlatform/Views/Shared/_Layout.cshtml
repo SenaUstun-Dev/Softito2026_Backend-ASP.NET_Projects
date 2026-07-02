@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Stream</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" asp-area="User" asp-controller="Home" asp-action="Index">
+                <i class="bi bi-controller"></i> STREAM
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" asp-area="User" asp-controller="Home" asp-action="Index">
+                            <i class="bi bi-shop"></i> MAĞAZA
+                        </a>
+                    </li>
+                    @if (User.Identity != null && User.Identity.IsAuthenticated)
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="User" asp-controller="Library" asp-action="Index">
+                                <i class="bi bi-collection"></i> KÜTÜPHANEM
+                            </a>
+                        </li>
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                                    <i class="bi bi-gear"></i> ADMİN
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" asp-area="Admin" asp-controller="Home" asp-action="Index">Dashboard</a></li>
+                                    <li><a class="dropdown-item" asp-area="Admin" asp-controller="Category" asp-action="Index">Kategoriler</a></li>
+                                    <li><a class="dropdown-item" asp-area="Admin" asp-controller="Game" asp-action="Index">Oyunlar</a></li>
+                                    <li><a class="dropdown-item" asp-area="Admin" asp-controller="Report" asp-action="Index">Raporlar</a></li>
+                                </ul>
+                            </li>
+                        }
+                    }
+                </ul>
+                <ul class="navbar-nav">
+                    @if (User.Identity != null && User.Identity.IsAuthenticated)
+                    {
+                        <li class="nav-item d-flex align-items-center me-3">
+                            <a class="nav-link" asp-area="User" asp-controller="Profile" asp-action="Index">
+                                <i class="bi bi-person-circle"></i> PROFİLİM
+                            </a>
+                        </li>
+                        <li class="nav-item d-flex align-items-center">
+                            <form asp-controller="Account" asp-action="Logout" asp-area="" method="post" class="d-inline">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-sm btn-outline-danger">
+                                    <i class="bi bi-box-arrow-right"></i> ÇIKIŞ
+                                </button>
+                            </form>
+                        </li>
+                    }
+                    else
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Account" asp-action="Login" asp-area="">
+                                <i class="bi bi-box-arrow-in-right"></i> GİRİŞ
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Account" asp-action="Register" asp-area="">
+                                <i class="bi bi-person-plus"></i> KAYIT OL
+                            </a>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4 animate-fade-in">
+        @if (TempData["success"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                <i class="bi bi-check-circle"></i> @TempData["success"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+        @if (TempData["error"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                <i class="bi bi-exclamation-triangle"></i> @TempData["error"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="mt-5 py-5 text-muted" style="background-color: #171a21; border-top: 2px solid #2a475e; font-size: 0.8rem;">
+        <div class="container">
+            <div class="row align-items-center mb-4">
+                <div class="col-md-4 text-center text-md-start mb-3 mb-md-0">
+                    <span style="font-size: 1.5rem; font-weight: 800; color: #fff; letter-spacing: 1px;">
+                        <i class="bi bi-controller"></i> STREAM
+                    </span>
+                    <span class="ms-3 text-secondary" style="border-left: 1px solid #2a475e; padding-left: 15px; font-weight: bold;">VALVE</span>
+                </div>
+                <div class="col-md-8 text-center text-md-end text-secondary" style="font-size: 0.75rem;">
+                    © 2026 Valve Corporation. Tüm hakları saklıdır. Tüm ticari markalar, ABD ve diğer ülkelerde ilgili sahiplerinin mülkiyetindedir.
+                    Fiyatlara KDV dahildir.
+                </div>
+            </div>
+
+            <hr style="border-color: #2a475e; margin: 20px 0;" />
+
+            <div class="row">
+                <div class="col-md-8 text-center text-md-start mb-3 mb-md-0">
+                    <ul class="list-inline mb-0" style="padding-left: 0;">
+                        <li class="list-inline-item"><a href="#" class="text-secondary text-decoration-none me-3 hover-white">Steam Hakkında</a></li>
+                        <li class="list-inline-item"><a href="#" class="text-secondary text-decoration-none me-3 hover-white">Valve</a></li>
+                        <li class="list-inline-item"><a href="#" class="text-secondary text-decoration-none me-3 hover-white">Gizlilik Politikası</a></li>
+                        <li class="list-inline-item"><a href="#" class="text-secondary text-decoration-none me-3 hover-white">Erişilebilirlik</a></li>
+                        <li class="list-inline-item"><a href="#" class="text-secondary text-decoration-none hover-white">İadeler</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 text-center text-md-end">
+                    <a href="#" class="text-secondary me-3 hover-white" style="font-size: 1.2rem;"><i class="bi bi-facebook"></i></a>
+                    <a href="#" class="text-secondary me-3 hover-white" style="font-size: 1.2rem;"><i class="bi bi-twitter-x"></i></a>
+                    <a href="#" class="text-secondary hover-white" style="font-size: 1.2rem;"><i class="bi bi-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

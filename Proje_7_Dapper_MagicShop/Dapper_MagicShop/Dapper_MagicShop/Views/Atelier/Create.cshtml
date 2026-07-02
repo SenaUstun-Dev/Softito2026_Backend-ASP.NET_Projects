@@ -1,0 +1,37 @@
+﻿@model Dapper_MagicShop.Models.Atelier
+@{ ViewData["Title"] = "Found New Atelier"; }
+
+<div class="page-header">
+    <h1 class="page-title">🏛 Found New Atelier</h1>
+</div>
+
+<div class="parchment-card" style="max-width:560px">
+    <form asp-action="Create" method="post">
+        <div asp-validation-summary="All" class="validation-summary-errors"></div>
+
+        <div class="form-row">
+            <label asp-for="Name">Atelier Name</label>
+            <input asp-for="Name" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+
+        <div class="form-row">
+            <label asp-for="Location">Location</label>
+            <input asp-for="Location" />
+            <span asp-validation-for="Location" class="text-danger"></span>
+        </div>
+
+        <div class="form-row">
+            <label asp-for="MasterWitchId">Master Witch</label>
+            <select asp-for="MasterWitchId"
+                    asp-items="@(new SelectList(ViewBag.Teachers, "Id", "FullName"))">
+                <option value="">— Select a master —</option>
+            </select>
+        </div>
+
+        <div class="rune-divider">✦ ✧ ✦</div>
+
+        <button type="submit" class="btn btn-primary">Found Atelier</button>
+        <a asp-action="Index" class="btn">Cancel</a>
+    </form>
+</div>

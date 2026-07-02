@@ -1,0 +1,71 @@
+﻿@model IEnumerable<BorrowBookManager.Models.Book>
+
+@{
+    ViewData["Title"] = "Books Archive";
+}
+
+<div class="d-flex justify-content-between align-items-center mt-4">
+    <div>
+        <h2 class="mb-1 text-dark fw-bold">Book Repository</h2>
+        <p class="text-muted mb-0">View and manage all registered library books</p>
+    </div>
+    <a asp-action="Create" class="btn btn-primary d-flex align-items-center">
+        <i class="bi bi-plus-lg me-2"></i> Add New Book
+    </a>
+</div>
+
+<div class="page-card">
+    @if (!Model.Any())
+    {
+        <div class="text-center py-5">
+            <i class="bi bi-book text-muted" style="font-size: 3rem;"></i>
+            <p class="mt-2 text-secondary">The book archive is currently empty.</p>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light text-secondary">
+                    <tr>
+                        <th scope="col" class="py-3">Book Title</th>
+                        <th scope="col" class="py-3">Publish Year</th>
+                        <th scope="col" class="py-3">Author</th>
+                        <th scope="col" class="py-3 text-end" style="width: 200px;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="fw-bold text-dark">
+                                <i class="bi bi-bookmark-star-fill me-2 text-info"></i>@item.Title
+                            </td>
+                            <td>
+                                <span class="text-secondary fw-medium">@item.PublishYear</span>
+                            </td>
+                            <td>
+                                <span class="text-dark">
+                                    <i class="bi bi-person-fill text-muted me-1"></i>@(item.Author?.Name ?? "Unknown Author")
+                                </span>
+                            </td>
+                            <td class="text-end">
+                                <div class="btn-group" role="group">
+                                    <a asp-action="Edit" asp-route-id="@item.BookId" class="btn btn-sm btn-outline-warning" title="Edit">
+                                        <i class="bi bi-pencil-square"></i>
+                                    </a>
+                                    <a asp-action="Details" asp-route-id="@item.BookId" class="btn btn-sm btn-outline-info" title="Details">
+                                        <i class="bi bi-info-circle"></i>
+                                    </a>
+                                    <a asp-action="Delete" asp-route-id="@item.BookId" class="btn btn-sm btn-outline-danger" title="Delete">
+                                        <i class="bi bi-trash"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

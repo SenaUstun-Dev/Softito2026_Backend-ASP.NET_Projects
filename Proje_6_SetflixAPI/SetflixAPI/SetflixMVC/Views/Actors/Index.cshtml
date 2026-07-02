@@ -1,0 +1,86 @@
+﻿@model IEnumerable<SetflixMVC.Models.Actor>
+@{
+    ViewData["Title"] = "Oyuncular";
+}
+
+<div class="page-header">
+    <div class="page-header-left">
+        <div class="page-breadcrumb"><a href="/">Ana Sayfa</a> <span>›</span> <span>Oyuncular</span></div>
+        <h1>Oyuncular</h1>
+        <p>@Model.Count() oyuncu kayıtlı</p>
+    </div>
+    <a href="@Url.Action("Create")" class="btn btn-primary">+ Yeni Oyuncu Ekle</a>
+</div>
+
+<div class="filter-bar">
+    <div class="search-input-wrap">
+        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>
+        <input type="text" id="liveSearch" class="search-input" placeholder="Oyuncu ara..." />
+    </div>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="empty-state">
+        <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></svg>
+        <h3>Henüz oyuncu eklenmemiş</h3>
+        <p>İlk oyuncuyu ekleyin.</p>
+        <a href="@Url.Action("Create")" class="btn btn-primary">Oyuncu Ekle</a>
+    </div>
+}
+else
+{
+    <div class="data-table-wrap">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Oyuncu</th>
+                    <th>Uyruk</th>
+                    <th>Doğum Tarihi</th>
+                    <th>Biyografi</th>
+                    <th style="width:130px">İşlemler</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var actor in Model)
+                {
+                    <tr>
+                        <td data-searchable="@actor.FullName">
+                            <div style="display:flex;align-items:center;gap:12px">
+                                <div class="avatar">
+                                    @if (!string.IsNullOrEmpty(actor.ProfileImageUrl))
+                                    {
+                                        <img src="@actor.ProfileImageUrl" alt="@actor.FullName"
+                                             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+                                        <div class="avatar-initials" style="display:none">@actor.FullName[0]</div>
+                                    }
+                                    else
+                                    {
+                                        <div class="avatar-initials">@actor.FullName[0]</div>
+                                    }
+                                </div>
+                                <span style="font-weight:600">@actor.FullName</span>
+                            </div>
+                        </td>
+                        <td><span class="badge badge-gold">@actor.Nationality</span></td>
+                        <td style="color:var(--text-muted);font-size:13px">@actor.BirthDate.ToString("dd.MM.yyyy")</td>
+                        <td style="color:var(--text-muted);font-size:13px;max-width:280px">
+                            <div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="@actor.Biography">
+                                @(actor.Biography.Length > 80 ? actor.Biography.Substring(0, 80) + "…" : actor.Biography)
+                            </div>
+                        </td>
+                        <td>
+                            <div class="actions">
+                                <a href="@Url.Action("Edit", new { id = actor.Id })" class="btn btn-secondary btn-sm">Düzenle</a>
+                                <button class="btn btn-danger btn-sm btn-icon"
+                                        onclick="confirmDelete('@Url.Action("Delete", new { id = actor.Id })', '@Html.Raw(actor.FullName.Replace("'", "\\'"))')">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

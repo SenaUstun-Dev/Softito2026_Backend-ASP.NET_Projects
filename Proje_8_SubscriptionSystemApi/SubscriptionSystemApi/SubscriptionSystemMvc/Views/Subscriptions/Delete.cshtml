@@ -1,0 +1,20 @@
+@model SubscriptionSystemMvc.Models.Subscription
+@{
+    ViewData["Title"] = "Abonelik Sil";
+}
+<div class="card" style="max-width:500px; margin:0 auto;">
+    <h2>🗑️ Abonelik Silme Onayı</h2>
+    <p style="margin-bottom:16px; color:#555;">Aşağıdaki aboneliği silmek istediğinizden emin misiniz?</p>
+    <table style="margin-bottom:20px;">
+        <tr><td><strong>Müşteri:</strong></td><td>@Model.CustomerFirstName @Model.CustomerLastName</td></tr>
+        <tr><td><strong>Tür:</strong></td><td>@Model.SubscriptionType</td></tr>
+        <tr><td><strong>Ücret:</strong></td><td>@Model.Price.ToString("N2") TL</td></tr>
+        <tr><td><strong>Bitiş:</strong></td><td>@Model.EndDate.ToString("dd.MM.yyyy")</td></tr>
+    </table>
+    <form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+        <div style="display:flex; gap:10px;">
+            <button type="submit" class="btn btn-danger">Evet, Sil</button>
+            <a href="/Subscriptions" class="btn btn-warning">İptal</a>
+        </div>
+    </form>
+</div>

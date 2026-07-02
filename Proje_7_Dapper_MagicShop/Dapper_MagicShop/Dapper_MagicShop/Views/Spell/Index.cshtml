@@ -1,0 +1,106 @@
+﻿@model IEnumerable<Dapper_MagicShop.Models.Spell>
+
+@{
+    ViewData["Title"] = "The Spellbook";
+}
+
+<div class="page-header">
+    <div>
+        <span class="page-kicker">✦ Grimoire Archive ✦</span>
+        <h1>The Spellbook</h1>
+        <p>All incantations discovered by the coven</p>
+    </div>
+
+    <a asp-action="Create" class="btn btn-primary">
+        ✒ Inscribe New Spell
+    </a>
+</div>
+
+@if (Model == null || !Model.Any())
+{
+    <div class="ink-card empty-state">
+        <p>The pages are blank. No spells have been inscribed yet.</p>
+    </div>
+}
+else
+{
+    <div class="spell-grid">
+        @foreach (var s in Model)
+        {
+            var discovererName = !string.IsNullOrEmpty(s.DiscovererName)
+                ? s.DiscovererName
+                : (s.Discoverer != null
+                    ? $"{s.Discoverer.FirstName} {s.Discoverer.LastName}"
+                    : "Unknown discoverer");
+
+            <div class="spell-card @(s.IsForbidden ? "forbidden" : "")">
+                <div class="spell-card-header">
+                    <h3>@s.Name</h3>
+                    <span class="badge badge-gold">@s.BaseElement</span>
+                </div>
+
+                @if (s.IsForbidden)
+                {
+                    <div class="warning-note">
+                        ⛔ Forbidden by the Magic Security Council
+                    </div>
+                }
+
+                <p class="spell-description">
+                    @s.Description
+                </p>
+
+                <div class="spell-details">
+                    <div>
+                        <strong>Ink Intensity:</strong>
+                        <span>@s.Intensity</span>
+                    </div>
+
+                    <div>
+                        <strong>Drawing Style:</strong>
+                        <span>@s.Style</span>
+                    </div>
+
+                    <div>
+                        <strong>Discovered by:</strong>
+                        <span>@discovererName</span>
+                    </div>
+
+                    <div>
+                        <strong>Inscribed:</strong>
+                        <span>@s.CreatedAt.ToString("dd MMM yyyy")</span>
+                    </div>
+                </div>
+
+                <div class="spell-modifiers">
+                    @if (s.DoubleRuned)
+                    {
+                        <span class="badge">Double-Runed</span>
+                    }
+
+                    @if (s.RequiresChanting)
+                    {
+                        <span class="badge">Requires Chanting</span>
+                    }
+                </div>
+
+                <div class="card-actions">
+                    <a asp-action="Edit" asp-route-id="@s.Id" class="btn btn-sm">
+                        Modify Runes
+                    </a>
+
+                    <form asp-action="Delete"
+                          asp-route-id="@s.Id"
+                          method="post"
+                          class="inline-form"
+                          onsubmit="return confirm('Erase this spell from the grimoire?');">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-sm btn-danger">
+                            Erase
+                        </button>
+                    </form>
+                </div>
+            </div>
+        }
+    </div>
+}

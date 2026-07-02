@@ -1,0 +1,29 @@
+﻿@model Dapper_MagicShop.Models.Atelier
+@{
+    ViewData["Title"] = "Assign Master Witch";
+}
+
+<div class="page-header">
+    <h1 class="page-title">🔮 Assign Master Witch</h1>
+</div>
+
+<div class="parchment-card" style="max-width:560px">
+    <p class="thematic-text">Choose an experienced teacher to lead this magic studio and guide the young apprentices.</p>
+    
+    <form asp-action="AssignMaster" method="post">
+        <input type="hidden" name="atelierId" value="@ViewBag.AtelierId" />
+
+        <div class="form-row">
+            <label for="masterWitchId">Select Master Teacher</label>
+            <select name="masterWitchId" id="masterWitchId" class="form-control" required
+                    asp-items="@(new SelectList(ViewBag.Teachers, "Id", "FullName"))">
+                <option value="">— Select a teacher —</option>
+            </select>
+        </div>
+
+        <div class="rune-divider">✦ ✧ ✦</div>
+
+        <button type="submit" class="btn btn-primary">Assign Master</button>
+        <a asp-action="Index" class="btn">Cancel</a>
+    </form>
+</div>

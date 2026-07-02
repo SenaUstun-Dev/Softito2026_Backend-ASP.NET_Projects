@@ -1,0 +1,44 @@
+﻿@model IEnumerable<Dapper_MagicShop.Models.Student>
+@{
+    ViewData["Title"] = "Apprentices";
+}
+
+<div class="page-header">
+    <h2>🧙‍♀ Apprentices</h2>
+    <p class="muted">Young witches under tutelage</p>
+</div>
+
+<table class="ink-table">
+    <thead>
+        <tr>
+            <th>Full Name</th>
+            <th>Email</th>
+            <th>Mentor</th>
+            <th>Joined</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var s in Model)
+        {
+            <tr>
+                <td>@s.FirstName @s.LastName</td>
+                <td>@s.Email</td>
+                <td>
+                    @(!string.IsNullOrEmpty(s.MentorName)
+                        ? s.MentorName
+                        : (s.Mentor != null ? $"{s.Mentor.FirstName} {s.Mentor.LastName}" : "— No Mentor —"))
+                </td>
+                <td>@s.CreatedAt.ToString("dd MMM yyyy")</td>
+                <td>
+                    <a asp-action="AssignMentor" asp-route-studentId="@s.Id" class="btn-ink btn-sm">
+                        Assign Mentor
+                    </a>
+                    <a asp-action="AssignAtelier" asp-route-witchId="@s.Id" class="btn-ink btn-sm">
+                        Assign to Atelier
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

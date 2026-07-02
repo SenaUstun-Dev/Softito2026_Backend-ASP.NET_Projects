@@ -1,0 +1,54 @@
+@model LoginVM
+@{
+    ViewData["Title"] = "Yönetici Girişi";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-5">
+        <div class="card p-4" style="border: 1px solid #c0392b;">
+            <div class="text-center mb-4">
+                <h3 class="text-danger"><i class="bi bi-shield-lock-fill"></i> Yönetici Girişi</h3>
+                <small class="text-muted">Stream Yönetim Paneline erişim için bilgilerinizi girin.</small>
+            </div>
+            
+            <form asp-action="Login" method="post">
+                @Html.AntiForgeryToken()
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label">Yönetici E-posta</label>
+                    <input asp-for="Email" class="form-control" placeholder="admin@stream.com" required />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+                
+                <div class="mb-3">
+                    <label asp-for="Password" class="form-label">Şifre</label>
+                    <input asp-for="Password" class="form-control" type="password" required />
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                </div>
+                
+                <div class="mb-3 form-check">
+                    <input asp-for="RememberMe" class="form-check-input" />
+                    <label asp-for="RememberMe" class="form-check-label">Beni Hatırla</label>
+                </div>
+                
+                <button type="submit" class="btn btn-danger w-100 mb-3 py-2">
+                    <i class="bi bi-box-arrow-in-right"></i> Yönetici Paneline Giriş Yap
+                </button>
+                
+                <div class="text-center mb-3">
+                    <a asp-action="Register" class="text-warning text-decoration-none">
+                        <i class="bi bi-person-plus"></i> Yeni Yönetici Kaydı Oluştur
+                    </a>
+                </div>
+                <hr style="border-color: #2a475e;" />
+                <div class="text-center">
+                    <a asp-area="" asp-controller="Account" asp-action="Login" class="text-info text-decoration-none">
+                        <i class="bi bi-person"></i> Kullanıcı Girişine Dön
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

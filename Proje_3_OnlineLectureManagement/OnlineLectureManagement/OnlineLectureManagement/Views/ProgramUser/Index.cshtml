@@ -1,0 +1,166 @@
+﻿@model IEnumerable<OnlineLectureManagement.Model.Models.ProgramUser>
+
+@{
+    ViewData["Title"] = "Program Kayıtları";
+}
+
+<style>
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+    }
+
+    .page-title {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: #1e293b;
+    }
+
+    .table-container {
+        background-color: #ffffff;
+        border-radius: 8px;
+        padding: 1.5rem;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+        overflow-x: auto;
+    }
+
+    .custom-table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+        font-size: 0.95rem;
+    }
+
+        .custom-table th {
+            background-color: #f8fafc;
+            color: #64748b;
+            font-weight: 600;
+            padding: 1rem;
+            border-bottom: 2px solid #edf2f7;
+        }
+
+        .custom-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #edf2f7;
+            color: #334155;
+            vertical-align: middle;
+        }
+
+        .custom-table tbody tr:hover {
+            background-color: #f8fafc;
+        }
+
+    .user-info {
+        font-weight: 500;
+        color: #0f172a;
+    }
+
+    .program-badge {
+        display: inline-block;
+        padding: 0.25rem 0.75rem;
+        border-radius: 6px;
+        font-size: 0.85rem;
+        font-weight: 500;
+        background-color: #e0f2fe;
+        color: #0369a1;
+        border: 1px solid #bae6fd;
+    }
+
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.5rem 1rem;
+        border-radius: 6px;
+        font-weight: 500;
+        font-size: 0.9rem;
+        cursor: pointer;
+        transition: all 0.2s;
+        border: none;
+    }
+
+    .btn-primary {
+        background-color: #0d6efd;
+        color: white;
+    }
+
+        .btn-primary:hover {
+            background-color: #0b5ed7;
+        }
+
+    .btn-sm {
+        padding: 0.35rem 0.75rem;
+        font-size: 0.85rem;
+    }
+
+    .btn-delete {
+        background-color: #fee2e2;
+        color: #dc2626;
+    }
+
+        .btn-delete:hover {
+            background-color: #fca5a5;
+        }
+</style>
+
+<div class="page-header">
+    <h1 class="page-title">Program Kayıt Yönetimi</h1>
+    <a asp-action="Create" class="btn btn-primary">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 11h-6" /></svg>
+        Kullanıcıyı Programa Kaydet
+    </a>
+</div>
+
+<div class="table-container">
+    <table class="custom-table">
+        <thead>
+            <tr>
+                <th>Kullanıcı ID</th>
+                <th>Kullanıcı Adı Soyadı</th>
+                <th>Program ID</th>
+                <th>Kayıt Olduğu Program</th>
+                <th style="width: 100px; text-align: center;">Kayıt Sil</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null && Model.Any())
+            {
+                foreach (var pu in Model)
+                {
+                    <tr>
+                        <td>#@pu.UserId</td>
+                        <td class="user-info">
+                            @(pu.User != null ? pu.User.FullName : "Bilinmeyen Kullanıcı")
+                        </td>
+                        <td>#@pu.ProgramId</td>
+                        <td>
+                            <span class="program-badge">
+                                @(pu.CourseProgram != null ? pu.CourseProgram.ProgramName : "Bilinmeyen Program")
+                            </span>
+                        </td>
+                        <td style="text-align: center;">
+                            <a asp-action="Delete"
+                               asp-route-userId="@pu.UserId"
+                               asp-route-programId="@pu.ProgramId"
+                               class="btn btn-sm btn-delete"
+                               title="Kaydı Sil"
+                               onclick="return confirm('Bu kullanıcının program kaydını silmek istediğinize emin misiniz?')">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg>
+                            </a>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="5" style="text-align: center; color: #94a3b8; padding: 2rem;">
+                        Sistemde aktif bir kullanıcı-program kaydı bulunamadı.
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

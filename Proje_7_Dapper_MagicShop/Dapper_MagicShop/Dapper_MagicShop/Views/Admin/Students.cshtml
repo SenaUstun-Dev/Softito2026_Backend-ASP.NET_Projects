@@ -1,0 +1,61 @@
+﻿@model IEnumerable<Dapper_MagicShop.Models.Student>
+@{
+    ViewData["Title"] = "Apprentice Registry";
+}
+
+<div class="page-header">
+    <div>
+        <span class="page-kicker">✦ Master's Keep ✦</span>
+        <h2>Apprentice Registry</h2>
+        <p class="muted">Manage apprentice witches and bind them to mentors</p>
+    </div>
+    <a asp-action="CreateStudent" class="btn-ink">✒ Enroll New Apprentice</a>
+</div>
+
+@if (!Model.Any())
+{
+    <p class="muted">No apprentices registered in the registry.</p>
+}
+else
+{
+    <table class="ink-table">
+        <thead>
+            <tr>
+                <th>Apprentice Name</th>
+                <th>Email</th>
+                <th>Mentor</th>
+                <th>Joined</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var s in Model)
+            {
+                <tr>
+                    <td>@s.FirstName @s.LastName</td>
+                    <td>@s.Email</td>
+                    <td>
+                        @(!string.IsNullOrEmpty(s.MentorName) ? s.MentorName : "— Unbound —")
+                    </td>
+                    <td>@s.CreatedAt.ToString("dd MMM yyyy")</td>
+                    <td>
+                        <div style="display:flex; gap:10px;">
+                            <a asp-action="EditStudent" asp-route-id="@s.Id" class="btn-ink btn-sm">Edit</a>
+
+                            <form asp-action="DeleteStudent" asp-route-id="@s.Id" method="post"
+                                  onsubmit="return confirm('Do you really want to banish this apprentice from the registry?');"
+                                  style="display:inline;">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-sm btn-danger">Banish</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<div style="margin-top:20px;">
+    <a asp-action="Index" class="btn">Back to Sanctum</a>
+</div>

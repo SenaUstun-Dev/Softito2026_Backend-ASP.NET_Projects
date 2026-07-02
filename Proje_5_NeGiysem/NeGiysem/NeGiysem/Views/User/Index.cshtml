@@ -1,0 +1,62 @@
+﻿@{
+    ViewData["Title"] = "Users";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div class="container mt-4">
+
+    <h2>Users</h2>
+
+    <button class="btn btn-primary mb-3" id="btnAddUser">
+        + Add User
+    </button>
+
+    <div class="card shadow-sm">
+        <div class="card-body p-0">
+
+            <table class="table table-hover text-center mb-0">
+                <thead>
+                    <tr>
+                        <th>Id</th>
+                        <th>Name</th>
+                        <th>Age</th>
+                        <th>Gender</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="userTable"></tbody>
+            </table>
+
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="userModal">
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 id="userTitle">User</h5>
+            </div>
+
+            <div class="modal-body">
+                <input type="hidden" id="UserId" />
+
+                <input class="form-control mb-2" id="FullName" placeholder="Full Name" />
+                <input class="form-control mb-2" id="Age" placeholder="Age" />
+                <input class="form-control mb-2" id="Gender" placeholder="Gender" />
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-success" id="btnSaveUser">Save</button>
+                <button class="btn btn-warning" id="btnUpdateUser" style="display:none;">Update</button>
+                <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script src="~/js/custom.js"></script>

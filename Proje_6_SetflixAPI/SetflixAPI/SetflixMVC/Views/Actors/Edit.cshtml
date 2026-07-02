@@ -1,0 +1,57 @@
+﻿@model SetflixMVC.Models.Actor
+@{
+    ViewData["Title"] = "Oyuncu Düzenle";
+}
+
+<div class="page-header">
+    <div class="page-header-left">
+        <div class="page-breadcrumb"><a href="/">Ana Sayfa</a> <span>›</span> <a href="@Url.Action("Index")">Oyuncular</a> <span>›</span> <span>Düzenle</span></div>
+        <h1>@Model.FullName</h1>
+        <p>Oyuncu bilgilerini düzenle</p>
+    </div>
+</div>
+
+<div class="form-container">
+    @Html.ValidationSummary(true, "", new { @class = "validation-summary-errors" })
+    <form asp-action="Edit" method="post">
+        <input asp-for="Id" type="hidden" />
+        <div class="form-group">
+            <label asp-for="FullName">Ad Soyad</label>
+            <input asp-for="FullName" class="form-control" />
+            <span asp-validation-for="FullName" class="field-validation-error"></span>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label asp-for="Nationality">Uyruk</label>
+                <input asp-for="Nationality" class="form-control" />
+                <span asp-validation-for="Nationality" class="field-validation-error"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="BirthDate">Doğum Tarihi</label>
+                <input asp-for="BirthDate" class="form-control" type="date" />
+                <span asp-validation-for="BirthDate" class="field-validation-error"></span>
+            </div>
+        </div>
+        <div class="form-group">
+            <label asp-for="Biography">Biyografi</label>
+            <textarea asp-for="Biography" class="form-control"></textarea>
+            <span asp-validation-for="Biography" class="field-validation-error"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="ProfileImageUrl">Profil Fotoğrafı URL</label>
+            <input asp-for="ProfileImageUrl" class="form-control" />
+            <span asp-validation-for="ProfileImageUrl" class="field-validation-error"></span>
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">✓ Güncelle</button>
+            <a href="@Url.Action("Index")" class="btn btn-secondary">İptal</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+}

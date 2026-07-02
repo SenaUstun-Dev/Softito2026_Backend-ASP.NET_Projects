@@ -1,0 +1,146 @@
+@{
+    ViewData["Title"] = "Raporlar Paneli";
+}
+
+<style>
+    .reports-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 1.5rem;
+        margin-top: 1.5rem;
+    }
+
+    .report-card {
+        background: #ffffff;
+        border-radius: 10px;
+        padding: 1.5rem;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+        border: 1px solid #e2e8f0;
+        transition: transform 0.2s, box-shadow 0.2s;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        text-decoration: none;
+        color: inherit;
+    }
+
+        .report-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.05);
+            border-color: #0d6efd;
+        }
+
+    .report-card-header {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1rem;
+    }
+
+    .icon-wrapper {
+        padding: 0.75rem;
+        background-color: #eff6ff;
+        color: #0d6efd;
+        border-radius: 8px;
+    }
+
+    .report-title {
+        font-size: 1.15rem;
+        font-weight: 600;
+        color: #1e293b;
+    }
+
+    .report-desc {
+        font-size: 0.9rem;
+        color: #64748b;
+        line-height: 1.4;
+        margin-bottom: 1.5rem;
+    }
+
+    .report-link {
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: #0d6efd;
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+    }
+</style>
+
+<div class="page-header" style="margin-bottom: 2rem;">
+    <h1 class="page-title" style="font-size: 1.5rem; font-weight:600; color:#1e293b;">Sistem Raporları</h1>
+    <p style="color: #64748b; margin-top: 0.25rem;">Eğitim yönetim sistemine ait analiz ve listeleme raporları.</p>
+</div>
+
+<!-- Rapor İndirme Butonları -->
+<div style="margin: 20px 0; padding: 10px 0;">
+    <a href="/Report/ExportExcel" style="background-color: #28a745; color: white; padding: 10px 15px; text-decoration: none; border-radius: 4px; font-weight: bold; margin-right: 10px; display: inline-block;">Excel Raporu İndir</a>
+    <a href="/Report/ExportPdf" style="background-color: #dc3545; color: white; padding: 10px 15px; text-decoration: none; border-radius: 4px; font-weight: bold; display: inline-block;">PDF Raporu İndir</a>
+</div>
+
+<div class="reports-grid">
+    <a asp-action="StudentPrograms" class="report-card">
+        <div>
+            <div class="report-card-header">
+                <div class="icon-wrapper">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>
+                </div>
+                <h3 class="report-title">Öğrenci - Program Eşleşmeleri</h3>
+            </div>
+            <p class="report-desc">Hangi öğrencinin hangi eğitim programına kayıtlı olduğunu gösteren liste.</p>
+        </div>
+        <span class="report-link">Rapora Git &rarr;</span>
+    </a>
+
+    <a asp-action="ProgramLessons" class="report-card">
+        <div>
+            <div class="report-card-header">
+                <div class="icon-wrapper" style="background-color: #fef3c7; color: #d97706;">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" /></svg>
+                </div>
+                <h3 class="report-title">Programların Ders Listesi</h3>
+            </div>
+            <p class="report-desc">Oluşturulan eğitim programlarının altındaki tüm tanımlı dersler ve tarihleri.</p>
+        </div>
+        <span class="report-link" style="color: #d97706;">Rapora Git &rarr;</span>
+    </a>
+
+    <a asp-action="LessonStudents" class="report-card">
+        <div>
+            <div class="report-card-header">
+                <div class="icon-wrapper" style="background-color: #ecfdf5; color: #059669;">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><line x1="16" y1="13" x2="8" y2="13" /><line x1="16" y1="17" x2="8" y2="17" /><polyline points="10 9 9 9 8 9" /></svg>
+                </div>
+                <h3 class="report-title">Ders Bazlı Öğrenci Listesi</h3>
+            </div>
+            <p class="report-desc">Derslerin, ait olduğu programların ve o dersi alacak öğrencilerin detaylı dökümü.</p>
+        </div>
+        <span class="report-link" style="color: #059669;">Rapora Git &rarr;</span>
+    </a>
+
+    <a asp-action="ProgramStudentCounts" class="report-card">
+        <div>
+            <div class="report-card-header">
+                <div class="icon-wrapper" style="background-color: #f5f3ff; color: #7c3aed;">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10" /><line x1="12" y1="20" x2="12" y2="4" /><line x1="6" y1="20" x2="6" y2="14" /></svg>
+                </div>
+                <h3 class="report-title">Program Öğrenci Sayıları</h3>
+            </div>
+            <p class="report-desc">Programların toplamda kaçar adet kayıtlı öğrenciye sahip olduğunun istatistiği.</p>
+        </div>
+        <span class="report-link" style="color: #7c3aed;">Rapora Git &rarr;</span>
+    </a>
+
+    <a asp-action="UpcomingLessons" class="report-card">
+        <div>
+            <div class="report-card-header">
+                <div class="icon-wrapper" style="background-color: #fff5f5; color: #e53e3e;">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2" /><line x1="16" y1="2" x2="16" y2="6" /><line x1="8" y1="2" x2="8" y2="6" /><line x1="3" y1="10" x2="21" y2="10" /></svg>
+                </div>
+                <h3 class="report-title">Yaklaşan Dersler</h3>
+            </div>
+            <p class="report-desc">Bugün ve sonrasında yapılacak olan güncel canlı derslerin takvimi.</p>
+        </div>
+        <span class="report-link" style="color: #e53e3e;">Rapora Git &rarr;</span>
+    </a>
+</div>

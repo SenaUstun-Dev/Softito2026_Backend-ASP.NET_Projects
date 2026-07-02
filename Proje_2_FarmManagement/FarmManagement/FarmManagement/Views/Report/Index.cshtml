@@ -1,0 +1,85 @@
+@model FarmManagement.Models.ViewModels.FarmReportViewModel
+
+@{
+    ViewData["Title"] = "Çiftlik Raporlama Sayfası";
+}
+
+<h1>Çiftlik Raporlama Sayfası</h1>
+
+<!-- Rapor İndirme Butonları -->
+<div style="margin: 20px 0; padding: 10px 0;">
+    <a href="/Report/ExportExcel" style="background-color: #28a745; color: white; padding: 10px 15px; text-decoration: none; border-radius: 4px; font-weight: bold; margin-right: 10px; display: inline-block;">Excel Raporu İndir</a>
+    <a href="/Report/ExportPdf" style="background-color: #dc3545; color: white; padding: 10px 15px; text-decoration: none; border-radius: 4px; font-weight: bold; display: inline-block;">PDF Raporu İndir</a>
+</div>
+
+<hr />
+
+<div class="row">
+    <!-- Genel Sayımlar -->
+    <div class="col-md-6" style="margin-bottom: 20px;">
+        <h3>Genel Çiftlik Durumu</h3>
+        <table class="table table-bordered">
+            <tr>
+                <th>Toplam Hayvan Sayısı</th>
+                <td>@Model.TotalAnimals</td>
+            </tr>
+            <tr>
+                <th>Toplam Hayvan Türü Sayısı</th>
+                <td>@Model.TotalAnimalTypes</td>
+            </tr>
+            <tr>
+                <th>Toplam Yem Stoğu Miktarı</th>
+                <td>@Model.TotalFeedStockAmount</td>
+            </tr>
+            <tr>
+                <th>Toplam Üretilen Ürün Miktarı</th>
+                <td>@Model.TotalProductsQuantity</td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- Hayvan Türü Dağılımı -->
+    <div class="col-md-6" style="margin-bottom: 20px;">
+        <h3>Hayvan Türleri Dağılımı</h3>
+        <ul class="list-group">
+            @foreach (var stat in Model.AnimalTypeDistribution)
+            {
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    @stat.TypeName
+                    <span class="badge bg-primary rounded-pill">@stat.Count Baş</span>
+                </li>
+            }
+        </ul>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Yem Stokları Listesi -->
+    <div class="col-md-6" style="margin-bottom: 20px;">
+        <h3>Güncel Yem Stokları</h3>
+        <ul class="list-group">
+            @foreach (var item in Model.FeedStockList)
+            {
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    @item.Name
+                    <span class="badge bg-warning text-dark rounded-pill">@item.Amount Birim</span>
+                </li>
+            }
+        </ul>
+    </div>
+
+    <!-- Son Ürünler -->
+    <div class="col-md-6" style="margin-bottom: 20px;">
+        <h3>Son Üretilen Ürünler</h3>
+        <ul class="list-group">
+            @foreach (var item in Model.ProductList)
+            {
+                <li class="list-group-item">
+                    <strong>@item.Name</strong> - @item.Quantity @item.Unit
+                    <br />
+                    <small class="text-muted">Üretim Tarihi: @item.ProductionDate.ToString("dd.MM.yyyy")</small>
+                </li>
+            }
+        </ul>
+    </div>
+</div>

@@ -1,0 +1,48 @@
+﻿@model BorrowBookManager.Models.Book
+
+@{
+    ViewData["Title"] = "Book Details";
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6">
+        <div class="d-flex align-items-center mb-3">
+            <a asp-action="Index" class="btn btn-sm btn-outline-secondary me-3">
+                <i class="bi bi-arrow-left"></i> Back
+            </a>
+            <h3 class="mb-0 fw-bold text-dark">Book Details</h3>
+        </div>
+
+        <div class="page-card">
+            <div class="text-center mb-4">
+                <div class="bg-light d-inline-block rounded-3 p-4 mb-2">
+                    <i class="bi bi-book-half text-info" style="font-size: 3rem;"></i>
+                </div>
+                <h4 class="fw-bold mb-1">@Model.Title</h4>
+                <p class="text-muted small">Book Identity: #@Model.BookId</p>
+            </div>
+
+            <hr class="text-muted" />
+
+            <div class="row g-3 py-2 border-bottom">
+                <div class="col-4 text-secondary fw-semibold">Author Name:</div>
+                <div class="col-8 text-dark fw-medium">
+                    <i class="bi bi-person-fill text-muted me-1"></i> @(Model.Author?.Name ?? "N/A")
+                </div>
+            </div>
+
+            <div class="row g-3 py-2">
+                <div class="col-4 text-secondary fw-semibold">Publish Year:</div>
+                <div class="col-8 text-dark">
+                    <i class="bi bi-calendar3 text-muted me-1"></i> @Model.PublishYear
+                </div>
+            </div>
+
+            <div class="d-flex gap-2 mt-4">
+                <a asp-action="Edit" asp-route-id="@Model.BookId" class="btn btn-warning flex-grow-1 text-dark fw-semibold">
+                    <i class="bi bi-pencil-square me-1"></i> Edit Details
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="SubscriptionSystemApi/SubscriptionSystemApi.csproj" />
+  <Project Path="SubscriptionSystemMvc/SubscriptionSystemMvc.csproj" Id="44c32922-2af2-41b7-b92c-347e84cb3cb8" />
+</Solution>

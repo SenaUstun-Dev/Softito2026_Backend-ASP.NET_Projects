@@ -1,0 +1,41 @@
+﻿@model IEnumerable<Dapper_MagicShop.Models.Atelier>
+@{
+    ViewData["Title"] = "Ateliers";
+}
+
+<div class="page-header">
+    <div>
+        <h2>🏛 The Ateliers</h2>
+        <p class="muted">Sanctums where magic is practiced</p>
+    </div>
+    <a asp-action="Create" class="btn-ink">✒ Found New Atelier</a>
+</div>
+
+@if (!Model.Any())
+{
+    <p class="muted">No ateliers have been founded yet.</p>
+}
+
+<div class="ink-grid">
+    @foreach (var a in Model)
+    {
+        <div class="ink-card">
+            <h3>@a.Name</h3>
+            <div class="muted">📍 @a.Location</div>
+            <div class="ink-divider"></div>
+            <p>
+                <strong>Master Witch:</strong>
+                @(!string.IsNullOrEmpty(a.MasterWitchName)
+                    ? a.MasterWitchName
+                    : "— Unassigned —")
+            </p>
+            <p class="muted small">Founded @a.CreatedAt.ToString("dd MMM yyyy")</p>
+
+            <div class="card-actions">
+                <a asp-action="AssignMaster" asp-route-id="@a.Id" class="btn-ink btn-sm">
+                    Assign Master Witch
+                </a>
+            </div>
+        </div>
+    }
+</div>

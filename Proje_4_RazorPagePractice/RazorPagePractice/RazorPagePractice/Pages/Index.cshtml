@@ -1,0 +1,51 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Admin Panel";
+}
+
+<div class="container page-anim mt-5">
+
+    <div class="hero-title">
+        🎬 Film Admin Dashboard
+    </div>
+
+    <p class="text-center text-muted mb-5 fs-5">
+        Film, Oyuncu ve Yönetmen yönetim paneli
+    </p>
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-4 mb-4">
+            <div class="dashboard-card">
+                <h3>🎬 Filmler</h3>
+                <p>Film ekle, sil, düzenle ve detayları incele.</p>
+                <a class="btn btn-primary w-100" href="/Filmler/Index">
+                    Yönetime Git
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="dashboard-card">
+                <h3>🎭 Oyuncular</h3>
+                <p>Oyuncu kayıtlarını, yaşlarını ve biyografilerini yönet.</p>
+                <a class="btn btn-primary w-100" href="/Oyuncular/Index">
+                    Yönetime Git
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="dashboard-card">
+                <h3>🎬 Yönetmenler</h3>
+                <p>Yönetmen verilerini ve köken ülkelerini düzenle.</p>
+                <a class="btn btn-primary w-100" href="/Yonetmenler/Index">
+                    Yönetime Git
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+</div>

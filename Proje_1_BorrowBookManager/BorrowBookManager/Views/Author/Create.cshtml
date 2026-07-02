@@ -1,0 +1,50 @@
+﻿@model BorrowBookManager.Models.Author
+
+@{
+    ViewData["Title"] = "Add New Author";
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6">
+        <div class="d-flex align-items-center mb-3">
+            <a asp-action="Index" class="btn btn-sm btn-outline-secondary me-3">
+                <i class="bi bi-arrow-left"></i> Back
+            </a>
+            <h3 class="mb-0 fw-bold text-dark">Add New Author</h3>
+        </div>
+
+        <div class="page-card">
+            <form asp-action="Create" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <div class="mb-3">
+                    <label asp-for="Name" class="form-label fw-semibold">Author Name</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-light"><i class="bi bi-person"></i></span>
+                        <input asp-for="Name" class="form-control" placeholder="e.g. Franz Kafka" />
+                    </div>
+                    <span asp-validation-for="Name" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="Country" class="form-label fw-semibold">Country</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-light"><i class="bi bi-geo-alt"></i></span>
+                        <input asp-for="Country" class="form-control" placeholder="e.g. Germany" />
+                    </div>
+                    <span asp-validation-for="Country" class="text-danger small"></span>
+                </div>
+
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-primary py-2 fw-semibold">
+                        <i class="bi bi-check-lg me-1"></i> Save Author
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

@@ -1,0 +1,44 @@
+﻿@model IEnumerable<OnlineLectureManagement.Model.ViewModels.ProgramLessonVM>
+
+@{
+    ViewData["Title"] = "Program Ders Raporu";
+}
+
+<div class="page-header" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2rem;">
+    <div>
+        <h1 style="font-size: 1.5rem; font-weight:600; color:#1e293b;">Programların Ders Listesi</h1>
+        <p style="color: #64748b; font-size:0.9rem;">Eğitim programlarına ait derslerin planlama dökümü.</p>
+    </div>
+    <a asp-action="Index" class="btn" style="background-color:#f1f5f9; color:#475569; padding:0.5rem 1rem; border-radius:6px; text-decoration:none; font-weight:500; font-size:0.9rem;">&larr; Panele Dön</a>
+</div>
+
+<div style="background:#fff; border-radius:8px; padding:1.5rem; box-shadow:0 4px 6px rgba(0,0,0,0.02); overflow-x:auto;">
+    <table style="width:100%; border-collapse:collapse; text-align:left; font-size:0.95rem;">
+        <thead>
+            <tr style="background-color:#f8fafc; color:#64748b; font-weight:600; border-bottom:2px solid #edf2f7;">
+                <th style="padding:1rem;">Program Adı</th>
+                <th style="padding:1rem;">Ders Adı</th>
+                <th style="padding:1rem;">Ders Tarihi</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null && Model.Any())
+            {
+                foreach (var item in Model)
+                {
+                    <tr style="border-bottom:1px solid #edf2f7;">
+                        <td style="padding:1rem; font-weight:500; color:#475569;">@item.ProgramName</td>
+                        <td style="padding:1rem; font-weight:500; color:#0f172a;">@item.LessonName</td>
+                        <td style="padding:1rem; color:#334155;">@item.LessonDate.ToString("dd.MM.yyyy HH:mm")</td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="3" style="text-align:center; color:#94a3b8; padding:2rem;">Kayıtlı ders bulunamadı.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

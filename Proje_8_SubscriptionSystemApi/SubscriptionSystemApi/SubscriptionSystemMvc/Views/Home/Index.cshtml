@@ -1,0 +1,22 @@
+@{
+    ViewData["Title"] = "Ana Sayfa";
+}
+<div class="card" style="text-align:center; padding: 50px;">
+    <h2 style="font-size:28px;">📋 Abonelik Yönetim Sistemi</h2>
+    <p style="margin-top:12px; color:#555;">Müşteri ve abonelik verilerini kolayca yönetin.</p>
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <div style="margin-top:24px; display:flex; gap:16px; justify-content:center;">
+            <a href="/Customers" class="btn btn-primary" style="padding:12px 28px; font-size:15px;">👥 Müşteriler</a>
+            <a href="/Subscriptions" class="btn btn-info" style="padding:12px 28px; font-size:15px;">📄 Abonelikler</a>
+            <a href="/Report" class="btn btn-success" style="padding:12px 28px; font-size:15px;">📊 Raporlar</a>
+        </div>
+    }
+    else
+    {
+        <div style="margin-top:24px;">
+            <a href="/Account/Login" class="btn btn-primary" style="padding:12px 28px; font-size:15px;">Giriş Yap</a>
+            <a href="/Account/Register" class="btn btn-success" style="padding:12px 28px; font-size:15px; margin-left:12px;">Kayıt Ol</a>
+        </div>
+    }
+</div>

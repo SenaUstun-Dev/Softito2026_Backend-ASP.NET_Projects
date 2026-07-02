@@ -1,0 +1,50 @@
+﻿@page
+@model RazorPagePractice.Pages.Oyuncular.IndexModel
+
+<div class="container page-anim">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="page-title">🎭 Oyuncu Listesi</h2>
+        <a class="btn btn-primary" href="/Oyuncular/Create">
+            + Yeni Oyuncu
+        </a>
+    </div>
+
+    <div class="table-responsive-wrapper">
+        <table class="table-modern">
+            <thead>
+                <tr>
+                    <th style="width: 10%;">ID</th>
+                    <th style="width: 45%;">Ad Soyad</th>
+                    <th style="width: 20%;">Yaş</th>
+                    <th style="width: 25%; text-align: right;">İşlem</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.listele)
+                {
+                    <tr>
+                        <td><span class="badge-id">#@item.OyuncuId</span></td>
+                        <td class="fw-semibold">@item.AdSoyad</td>
+                        <td>
+                            <span class="badge-custom bg-info bg-opacity-10 text-info border border-info border-opacity-20">
+                                @item.Yas Yaşında
+                            </span>
+                        </td>
+                        <td style="text-align: right;">
+                            <a class="btn btn-primary btn-sm me-1" href="/Oyuncular/Edit?ID=@item.OyuncuId">Edit</a>
+                            <a class="btn btn-danger btn-sm" onclick="return confirmDelete()" href="/Oyuncular/Delete?ID=@item.OyuncuId">Delete</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<script>
+    function confirmDelete() {
+        return confirm("Bu oyuncuyu silmek istediğinize emin misiniz?");
+    }
+</script>

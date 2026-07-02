@@ -1,0 +1,29 @@
+@model SubscriptionSystemMvc.Models.Customer
+@{
+    ViewData["Title"] = "Müşteri Düzenle";
+}
+<div class="card" style="max-width:500px; margin:0 auto;">
+    <h2>✏️ Müşteri Düzenle</h2>
+    <form asp-action="Edit" asp-route-id="@Model.Id" method="post">
+        <div asp-validation-summary="ModelOnly" class="alert-danger"></div>
+        <input asp-for="Id" type="hidden" />
+        <label>Ad</label>
+        <input asp-for="FirstName" type="text" />
+        <span asp-validation-for="FirstName" class="text-danger"></span>
+        <label>Soyad</label>
+        <input asp-for="LastName" type="text" />
+        <span asp-validation-for="LastName" class="text-danger"></span>
+        <label>E-posta</label>
+        <input asp-for="Email" type="email" />
+        <span asp-validation-for="Email" class="text-danger"></span>
+        <label>Telefon</label>
+        <input asp-for="PhoneNumber" type="text" />
+        <label>
+            <input asp-for="IsActive" type="checkbox" /> Aktif
+        </label>
+        <div style="display:flex; gap:10px; margin-top:16px;">
+            <button type="submit" class="btn btn-primary">Güncelle</button>
+            <a href="/Customers" class="btn btn-warning">İptal</a>
+        </div>
+    </form>
+</div>

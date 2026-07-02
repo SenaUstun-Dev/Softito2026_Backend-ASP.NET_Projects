@@ -1,0 +1,46 @@
+﻿@{
+    ViewData["Title"] = "Wardrobes";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Wardrobes</h2>
+
+<div class="card shadow-sm p-3 mb-3 bg-light">
+    <div class="row align-items-center">
+        <div class="col-md-4">
+            <label class="fw-bold mb-1">Filter by User:</label>
+            <select id="filterUserSelect" class="form-control">
+                <option value="">All Users (Show All)</option>
+            </select>
+        </div>
+        <div class="col-md-8 text-end mt-4">
+            <button class="btn btn-primary" id="btnAddWardrobe">Add Wardrobe</button>
+        </div>
+    </div>
+</div>
+
+<div class="accordion" id="wardrobeAccordion">
+</div>
+
+<div class="modal fade" id="wardrobeModal">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5>Wardrobe</h5>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="WardrobeId" />
+                <input class="form-control mb-2" id="WardrobeName" placeholder="Name" />
+                <select class="form-control mb-2" id="UserSelect"></select>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-success" id="btnSaveWardrobe">Save</button>
+                <button class="btn btn-warning" id="btnUpdateWardrobe" style="display:none;">Update</button>
+                <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script src="~/js/custom.js"></script>

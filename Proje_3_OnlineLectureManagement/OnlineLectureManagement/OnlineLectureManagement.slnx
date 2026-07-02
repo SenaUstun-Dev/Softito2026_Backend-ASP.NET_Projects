@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="OnlineLectureManagement.Data/OnlineLectureManagement.Data.csproj" />
+  <Project Path="OnlineLectureManagement.Model/OnlineLectureManagement.Model.csproj" />
+  <Project Path="OnlineLectureManagement/OnlineLectureManagement.csproj" />
+</Solution>

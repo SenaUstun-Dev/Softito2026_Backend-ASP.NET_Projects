@@ -1,0 +1,153 @@
+﻿@{
+    ViewData["Title"] = "Ana Sayfa";
+}
+
+<style>
+    .home-container {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 1rem 0;
+    }
+
+    /* Karşılama Alanı */
+    .welcome-banner {
+        background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+        color: #ffffff;
+        padding: 3rem 2rem;
+        border-radius: 12px;
+        text-align: center;
+        margin-bottom: 3rem;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+    }
+
+    .banner-title {
+        font-size: 2.25rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        letter-spacing: -0.025em;
+    }
+
+    .banner-text {
+        font-size: 1.1rem;
+        color: #94a3b8;
+        max-width: 600px;
+        margin: 0 auto;
+        line-height: 1.6;
+    }
+
+    /* Bölüm Başlığı */
+    .section-title {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: #1e293b;
+        margin-bottom: 1.5rem;
+        border-left: 4px solid #0d6efd;
+        padding-left: 0.75rem;
+    }
+
+    /* Kurs Kartları Grid Yapısı */
+    .courses-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 1.5rem;
+    }
+
+    /* Tıklanamayan Bilgi Kartı */
+    .course-static-card {
+        background-color: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        padding: 1.5rem;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.01);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        pointer-events: none; /* Kart üzerindeki tıklama/seçme olaylarını tamamen kapatır */
+        user-select: none; /* Metnin seçilmesini engeller */
+    }
+
+    .course-badge {
+        display: inline-block;
+        align-self: flex-start;
+        padding: 0.25rem 0.5rem;
+        background-color: #f1f5f9;
+        color: #475569;
+        font-size: 0.75rem;
+        font-weight: 600;
+        border-radius: 4px;
+        margin-bottom: 1rem;
+        text-transform: uppercase;
+    }
+
+    .course-name {
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: #1e293b;
+        margin-bottom: 0.5rem;
+    }
+
+    .course-desc {
+        font-size: 0.9rem;
+        color: #64748b;
+        line-height: 1.5;
+    }
+
+    .course-footer {
+        margin-top: 1.5rem;
+        padding-top: 1rem;
+        border-top: 1px dashed #e2e8f0;
+        font-size: 0.85rem;
+        color: #94a3b8;
+        display: flex;
+        justify-content: space-between;
+    }
+</style>
+
+<div class="home-container">
+    <div class="welcome-banner">
+        <h1 class="banner-title">Online Canlı Ders Yönetim Sistemi</h1>
+        <p class="banner-text">
+            Eğitim programlarının, ders planlamalarının ve öğrenci kayıtlarının merkezi olarak yönetildiği dijital akademi platformuna hoş geldiniz. Sol menüyü kullanarak işlemlerinizi gerçekleştirebilirsiniz.
+        </p>
+    </div>
+
+    <h2 class="section-title">Aktif Eğitim Programları</h2>
+
+    <div class="courses-grid">
+        <div class="course-static-card">
+            <div>
+                <span class="course-badge" style="background-color: #eff6ff; color: #0d6efd;">Yazılım</span>
+                <h3 class="course-name">Backend Yazılım Geliştirme</h3>
+                <p class="course-desc">Java, Spring Boot, Mikroservis mimarileri ve veritabanı yönetim sistemleri ile kurumsal uygulama geliştirme süreçleri.</p>
+            </div>
+            <div class="course-footer">
+                <span>Süre: 140 Saat</span>
+                <span>Kontenjan: Aktif</span>
+            </div>
+        </div>
+
+        <div class="course-static-card">
+            <div>
+                <span class="course-badge" style="background-color: #ecfdf5; color: #059669;">Tasarım / UI</span>
+                <h3 class="course-name">Frontend Web Geliştirme</h3>
+                <p class="course-desc">Modern web arayüzleri tasarımı için HTML5, CSS3, JavaScript temelleri ve popüler SPA framework kütüphaneleri.</p>
+            </div>
+            <div class="course-footer">
+                <span>Süre: 120 Saat</span>
+                <span>Kontenjan: Aktif</span>
+            </div>
+        </div>
+
+        <div class="course-static-card">
+            <div>
+                <span class="course-badge" style="background-color: #f5f3ff; color: #7c3aed;">Veri</span>
+                <h3 class="course-name">Veri Bilimi ve Analitiği</h3>
+                <p class="course-desc">Python ile veri analizi, istatistiksel modellemeler, büyük veri işleme araçları ve temel makine öğrenmesi algoritmaları.</p>
+            </div>
+            <div class="course-footer">
+                <span>Süre: 160 Saat</span>
+                <span>Kontenjan: Yakında</span>
+            </div>
+        </div>
+    </div>
+</div>

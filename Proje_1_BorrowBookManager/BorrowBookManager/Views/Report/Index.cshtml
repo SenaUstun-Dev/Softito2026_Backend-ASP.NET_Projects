@@ -1,0 +1,138 @@
+@model BorrowBookManager.Models.ReportViewModel
+
+@{
+    ViewData["Title"] = "Raporlama Paneli";
+}
+
+<h1>Raporlama Paneli</h1>
+
+<!-- Rapor İndirme Butonları -->
+<div style="margin: 20px 0; padding: 10px 0;">
+    <a href="/Report/ExportExcel" style="background-color: #28a745; color: white; padding: 10px 15px; text-decoration: none; border-radius: 4px; font-weight: bold; margin-right: 10px; display: inline-block;">Excel Raporu İndir</a>
+    <a href="/Report/ExportPdf" style="background-color: #dc3545; color: white; padding: 10px 15px; text-decoration: none; border-radius: 4px; font-weight: bold; display: inline-block;">PDF Raporu İndir</a>
+</div>
+
+<hr />
+
+<div class="row">
+    <!-- Genel Sayımlar -->
+    <div class="col-md-6" style="margin-bottom: 20px;">
+        <h3>Genel İstatistikler</h3>
+        <table class="table table-bordered">
+            <tr>
+                <th>Toplam Kitap Sayısı</th>
+                <td>@Model.TotalBooks</td>
+            </tr>
+            <tr>
+                <th>Toplam Yazar Sayısı</th>
+                <td>@Model.TotalAuthors</td>
+            </tr>
+            <tr>
+                <th>Toplam Ödünç Verilen Kitap</th>
+                <td>@Model.TotalActiveLoans</td>
+            </tr>
+            <tr>
+                <th>Yazar Başına Düşen Ortalama Kitap</th>
+                <td>@Model.AverageBooksPerAuthor</td>
+            </tr>
+            <tr>
+                <th>En Aktif Okuyucu</th>
+                <td>@Model.MostActiveBorrower</td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- En Çok Kitabı Olan Yazarlar -->
+    <div class="col-md-6" style="margin-bottom: 20px;">
+        <h3>En Çok Kitabı Olan İlk 3 Yazar</h3>
+        <ul class="list-group">
+            @foreach (var author in Model.TopAuthors)
+            {
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    @author.Name
+                    <span class="badge bg-primary rounded-pill">@author.Count Kitap</span>
+                </li>
+            }
+        </ul>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Geciken Kitaplar -->
+    <div class="col-md-6" style="margin-bottom: 20px;">
+        <h3>10 Günden Fazla Süredir Getirilmeyen Kitaplar</h3>
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Ziyaretçi Adı</th>
+                    <th>Kitap Başlığı</th>
+                    <th>Geçen Gün</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!Model.OverdueLoans.Any())
+                {
+                    <tr>
+                        <td colspan="3">Geciken kitap bulunmamaktadır.</td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var loan in Model.OverdueLoans)
+                    {
+                        <tr>
+                            <td>@loan.BorrowerName</td>
+                            <td>@loan.BookTitle</td>
+                            <td><span style="color: red; font-weight: bold;">@loan.DaysElapsed Gün</span></td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <!-- En Popüler Kitaplar -->
+    <div class="col-md-6" style="margin-bottom: 20px;">
+        <h3>En Popüler Kitaplar</h3>
+        <ul class="list-group">
+            @foreach (var book in Model.TopBorrowedBooks)
+            {
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    @book.Name
+                    <span class="badge bg-success rounded-pill">@book.Count Defa Ödünç Alındı</span>
+                </li>
+            }
+        </ul>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Son Ödünç İşlemleri -->
+    <div class="col-md-6" style="margin-bottom: 20px;">
+        <h3>Son Ödünç Alınan 5 Kayıt</h3>
+        <ul class="list-group">
+            @foreach (var loan in Model.RecentLoans)
+            {
+                <li class="list-group-item">
+                    <strong>@loan.BorrowerName</strong>, <em>@loan.BookTitle</em> kitabını ödünç aldı.
+                    <br />
+                    <small class="text-muted">Tarih: @loan.BorrowDate.ToString("dd.MM.yyyy")</small>
+                </li>
+            }
+        </ul>
+    </div>
+
+    <!-- Yazarların Ülke Dağılımı -->
+    <div class="col-md-6" style="margin-bottom: 20px;">
+        <h3>Yazarların Ülke Dağılımı</h3>
+        <ul class="list-group">
+            @foreach (var item in Model.CountryDistribution)
+            {
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    @item.Name
+                    <span class="badge bg-secondary rounded-pill">@item.Count Yazar</span>
+                </li>
+            }
+        </ul>
+    </div>
+</div>

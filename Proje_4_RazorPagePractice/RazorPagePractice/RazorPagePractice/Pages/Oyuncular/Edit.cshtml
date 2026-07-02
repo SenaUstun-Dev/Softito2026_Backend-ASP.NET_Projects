@@ -1,0 +1,37 @@
+﻿@page
+@model RazorPagePractice.Pages.Oyuncular.EditModel
+
+<div class="page-anim">
+
+<h2>✏️ Oyuncu Düzenle</h2>
+
+<div class="card p-4 shadow">
+
+<form method="post">
+
+    <input type="hidden" name="OyuncuId"
+           value="@Model.oyuncu.OyuncuId" />
+
+    <div class="mb-3">
+        <label>Ad Soyad</label>
+        <input class="form-control"
+               name="AdSoyad"
+               value="@Model.oyuncu.AdSoyad" />
+    </div>
+
+    <div class="mb-3">
+        <label>Yaş</label>
+        <input class="form-control"
+               name="Yas"
+               value="@Model.oyuncu.Yas" />
+    </div>
+
+    <button class="btn btn-primary">
+        Güncelle
+    </button>
+
+</form>
+
+</div>
+
+</div>

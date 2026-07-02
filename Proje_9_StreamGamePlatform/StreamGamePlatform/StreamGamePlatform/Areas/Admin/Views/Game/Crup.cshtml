@@ -1,0 +1,96 @@
+@model GameVM
+@{
+    ViewData["Title"] = (Model.Game.Id > 0 ? "Oyun Düzenle" : "Yeni Oyun Ekle");
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card p-4">
+            <h2><i class="bi bi-joystick"></i> @ViewData["Title"]</h2>
+            <hr style="border-color: #2a475e;" />
+            
+            <form asp-action="Crup" method="post" enctype="multipart/form-data">
+                @Html.AntiForgeryToken()
+                <input type="hidden" asp-for="Game.Id" />
+                <input type="hidden" asp-for="Game.HeaderImage" />
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Game.Title" class="form-label"></label>
+                        <input asp-for="Game.Title" class="form-control" placeholder="Oyun adını girin..." />
+                        <span asp-validation-for="Game.Title" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Game.CategoryId" class="form-label"></label>
+                        <select asp-for="Game.CategoryId" asp-items="Model.CategoryList" class="form-select">
+                            <option value="">-- Kategori Seçin --</option>
+                        </select>
+                        <span asp-validation-for="Game.CategoryId" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Game.Description" class="form-label"></label>
+                    <textarea asp-for="Game.Description" class="form-control" rows="4" placeholder="Oyun açıklaması..."></textarea>
+                    <span asp-validation-for="Game.Description" class="text-danger"></span>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label asp-for="Game.Price" class="form-label"></label>
+                        <input asp-for="Game.Price" class="form-control" type="number" step="0.01" min="0" placeholder="0.00" />
+                        <span asp-validation-for="Game.Price" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label asp-for="Game.ReleaseDate" class="form-label"></label>
+                        <input asp-for="Game.ReleaseDate" class="form-control" type="date" />
+                        <span asp-validation-for="Game.ReleaseDate" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-4 mb-3 d-flex align-items-end">
+                        <div class="form-check mb-2">
+                            <input asp-for="Game.IsActive" class="form-check-input" type="checkbox" />
+                            <label asp-for="Game.IsActive" class="form-check-label"></label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Game.Developer" class="form-label"></label>
+                        <input asp-for="Game.Developer" class="form-control" placeholder="Yapımcı stüdyo..." />
+                        <span asp-validation-for="Game.Developer" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Game.Publisher" class="form-label"></label>
+                        <input asp-for="Game.Publisher" class="form-control" placeholder="Yayıncı firma..." />
+                        <span asp-validation-for="Game.Publisher" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="row align-items-center mb-4">
+                    <div class="col-md-8 mb-3">
+                        <label class="form-label">Oyun Kapak Resmi</label>
+                        <input type="file" name="file" class="form-control" accept="image/*" />
+                        <small class="text-muted">Görsel yüklemek veya değiştirmek için seçin.</small>
+                    </div>
+                    <div class="col-md-4 text-center">
+                        @if (!string.IsNullOrEmpty(Model.Game.HeaderImage))
+                        {
+                            <p class="mb-1 text-muted">Mevcut Görsel:</p>
+                            <img src="@Model.Game.HeaderImage" alt="Kapak Resmi" class="img-fluid rounded" style="max-height: 100px; border: 1px solid #2a475e;" />
+                        }
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between">
+                    <a asp-action="Index" class="btn btn-secondary">İptal</a>
+                    <button type="submit" class="btn btn-steam">@((Model.Game.Id > 0 ? "Değişiklikleri Kaydet" : "Oyunu Ekle"))</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,129 @@
+body {
+    background: linear-gradient(135deg, #fff0f5, #ffe4ec);
+    font-family: "Segoe UI", sans-serif;
+}
+
+/* =========================
+   TABLE DESIGN
+========================= */
+.table {
+    background: #ffffff;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(255, 105, 180, 0.15);
+}
+
+    .table thead {
+        background: linear-gradient(135deg, #ff4fa3, #ff8fc2);
+        color: white;
+    }
+
+    .table tbody tr:hover {
+        background-color: #fff0f6;
+    }
+
+/* =========================
+   BUTTONS
+========================= */
+.btn {
+    border-radius: 10px;
+    transition: 0.2s ease-in-out;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #ff4fa3, #ff8fc2);
+    border: none;
+}
+
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 15px rgba(255, 79, 163, 0.3);
+    }
+
+.btn-warning {
+    background: linear-gradient(135deg, #ffb6c1, #ff69b4);
+    border: none;
+    color: white;
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #ff5c8a, #ff2e63);
+    border: none;
+}
+
+/* =========================
+   MODAL
+========================= */
+.modal-content {
+    border-radius: 16px;
+    border: none;
+    box-shadow: 0 10px 30px rgba(255, 105, 180, 0.25);
+}
+
+.modal-header {
+    background: linear-gradient(135deg, #ff4fa3, #ff8fc2);
+    color: white;
+    border-top-left-radius: 16px;
+    border-top-right-radius: 16px;
+}
+
+/* =========================
+   INPUTS
+========================= */
+.form-control {
+    border-radius: 10px;
+    border: 1px solid #ffd1dc;
+}
+
+    .form-control:focus {
+        border-color: #ff69b4;
+        box-shadow: 0 0 0 0.2rem rgba(255, 105, 180, 0.2);
+    }
+
+/* =========================
+   HEADERS
+========================= */
+h2 {
+    font-weight: 700;
+    color: #d63384;
+}
+
+/* =========================
+   MANNEQUIN BOX
+========================= */
+.clothing-box {
+    min-height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff0f6;
+    border-radius: 12px;
+    border: 2px dashed #ffb6c1;
+    margin-top: 10px;
+    transition: 0.3s;
+}
+
+    .clothing-box:hover {
+        background: #ffe4ec;
+        transform: scale(1.02);
+    }
+
+    .clothing-box img {
+        max-height: 110px;
+        object-fit: contain;
+    }
+
+/* =========================
+   NAVBAR (BONUS)
+========================= */
+.navbar {
+    background: linear-gradient(135deg, #ff4fa3, #ff8fc2) !important;
+}
+
+.navbar-brand, .nav-link {
+    color: white !important;
+}
+
+    .nav-link:hover {
+        opacity: 0.8;
+    }

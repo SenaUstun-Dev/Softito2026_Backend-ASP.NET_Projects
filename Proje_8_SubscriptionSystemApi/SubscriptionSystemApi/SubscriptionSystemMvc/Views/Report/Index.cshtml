@@ -1,0 +1,50 @@
+@model SubscriptionSystemMvc.Models.ReportViewModel
+@{
+    ViewData["Title"] = "Raporlar";
+}
+<div class="card">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+        <h2>📊 Abonelik Sistemi Raporları</h2>
+        <div style="display:flex; gap:10px;">
+            <a href="/Report/ExportExcel" class="btn btn-success">⬇ Excel İndir</a>
+            <a href="/Report/ExportPdf" class="btn btn-danger">⬇ PDF İndir</a>
+        </div>
+    </div>
+
+    <div style="display:flex; gap:20px; margin-bottom:24px; flex-wrap:wrap;">
+        <div style="flex:1; background:#eff6ff; border:1px solid #bfdbfe; border-radius:8px; padding:20px; text-align:center; min-width:150px;">
+            <div style="font-size:32px; font-weight:700; color:#1e40af;">@Model.TotalCustomers</div>
+            <div style="color:#555; font-size:14px; margin-top:4px;">Toplam Müşteri</div>
+        </div>
+        <div style="flex:1; background:#f0fdf4; border:1px solid #bbf7d0; border-radius:8px; padding:20px; text-align:center; min-width:150px;">
+            <div style="font-size:32px; font-weight:700; color:#166534;">@Model.ActiveSubscriptions</div>
+            <div style="color:#555; font-size:14px; margin-top:4px;">Aktif Abonelik</div>
+        </div>
+        <div style="flex:1; background:#fffbeb; border:1px solid #fde68a; border-radius:8px; padding:20px; text-align:center; min-width:150px;">
+            <div style="font-size:32px; font-weight:700; color:#92400e;">@Model.TotalRevenue.ToString("N2") TL</div>
+            <div style="color:#555; font-size:14px; margin-top:4px;">Toplam Ciro</div>
+        </div>
+    </div>
+
+    @if (Model.TypeDistribution.Any())
+    {
+        <h2 style="font-size:17px; margin-bottom:12px;">Abonelik Türü Dağılımı</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Abonelik Türü</th>
+                    <th>Adet</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.TypeDistribution)
+                {
+                    <tr>
+                        <td>@item.TypeName</td>
+                        <td>@item.Count</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>

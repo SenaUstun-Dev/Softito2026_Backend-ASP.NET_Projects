@@ -1,0 +1,61 @@
+﻿@model BorrowBookManager.Models.Book
+
+@{
+    ViewData["Title"] = "Add New Book";
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6">
+        <div class="d-flex align-items-center mb-3">
+            <a asp-action="Index" class="btn btn-sm btn-outline-secondary me-3">
+                <i class="bi bi-arrow-left"></i> Back
+            </a>
+            <h3 class="mb-0 fw-bold text-dark">Add New Book</h3>
+        </div>
+
+        <div class="page-card">
+            <form asp-action="Create" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <div class="mb-3">
+                    <label asp-for="Title" class="form-label fw-semibold">Book Title</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-light"><i class="bi bi-bookmark"></i></span>
+                        <input asp-for="Title" class="form-control" placeholder="e.g. The Metamorphosis" />
+                    </div>
+                    <span asp-validation-for="Title" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="PublishYear" class="form-label fw-semibold">Publish Year</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-light"><i class="bi bi-calendar-event"></i></span>
+                        <input asp-for="PublishYear" class="form-control" type="number" placeholder="e.g. 1915" />
+                    </div>
+                    <span asp-validation-for="PublishYear" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="AuthorId" class="form-label fw-semibold">Assign Author</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-light"><i class="bi bi-person-lines-fill"></i></span>
+                        <select asp-for="AuthorId" class="form-select" asp-items="ViewBag.Authors">
+                            <option value="">-- Select an Author --</option>
+                        </select>
+                    </div>
+                    <span asp-validation-for="AuthorId" class="text-danger small"></span>
+                </div>
+
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-primary py-2 fw-semibold">
+                        <i class="bi bi-check-lg me-1"></i> Save Book
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
