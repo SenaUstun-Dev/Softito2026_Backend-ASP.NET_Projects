@@ -27,6 +27,7 @@ Kitap ödünç alma yönetim sistemi. Code-First yaklaşımıyla veritabanı şe
 - EF Core Db-First & Scaffold
 - ASP.NET Core Identity (Login / Register)
 - EPPlus ile Excel, QuestPDF ile PDF çıktısı
+- Rapor sayfası
 
 ---
 
@@ -41,6 +42,7 @@ Kitap ödünç alma yönetim sistemi. Code-First yaklaşımıyla veritabanı şe
 - Arama / filtreleme
 - Login / Register (Identity)
 - Excel & PDF çıktısı
+- Rapor sayfası
 
 ---
 
@@ -83,6 +85,7 @@ Netflix benzeri film platformu. **İki ayrı proje**: Web API sunucu tarafı ver
 - Login / Register (Identity)
 - Arama filtresi
 - Excel & PDF çıktısı
+- Rapor sayfası
 
 ---
 
@@ -97,6 +100,7 @@ Sihir malzemeleri mağazası. ORM olarak **Dapper** ve veritabanı mantığı i�
 - Login / Register
 - Arama
 - Excel & PDF çıktısı
+- Rapor sayfası
 
 ---
 
@@ -112,6 +116,7 @@ Abonelik yönetim sistemi. **İki ayrı proje**: API katmanı **Dapper + Stored 
 - Cookie Authentication (Dapper tabanlı kullanıcı yönetimi)
 - Müşteri & Abonelik CRUD + Arama
 - Excel & PDF çıktısı
+- Rapor sayfası
 
 ---
 
@@ -128,6 +133,7 @@ Steam benzeri oyun dağıtım platformu. Proje üç katmana ayrılmıştır: **M
 - Oyun arama & kütüphane sistemi
 - 10 farklı LINQ operatörü ile raporlama
 - Excel & PDF çıktısı
+- Rapor sayfası
 
 ---
 
